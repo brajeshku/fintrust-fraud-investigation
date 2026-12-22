@@ -30,8 +30,12 @@ class Settings(BaseSettings):
     llm_model: str = "gemini-2.0-flash"
     llm_timeout_seconds: float = 20.0
 
+    rag_mode: Literal["hybrid", "semantic", "lexical"] = "semantic"
     rag_top_k: int = 3
-    rag_min_score: float = 0.12
+    rag_min_score: float = 0.12  # lexical (hashed BoW) relevance gate
+    rag_semantic_min_score: float = 0.70  # dense cosine relevance gate, calibrated on data/eval/policy_queries.json
+    embedding_model: str = "BAAI/bge-small-en-v1.5"
+    embedding_cache_dir: Path = PROJECT_ROOT / "var" / "models"
     high_value_threshold_inr: float = 25000.0
 
     # Comma-separated list of evidence tools to simulate as unavailable (outage testing).

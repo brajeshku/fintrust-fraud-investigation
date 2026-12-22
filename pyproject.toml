@@ -34,7 +34,7 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["src", "."]
 addopts = "-q --strict-markers"
 markers = ["scenario: business scenario tests", "security: security and access-control tests", "parity: LangGraph vs ADK parity tests"]
 filterwarnings = ["ignore::DeprecationWarning", "ignore::UserWarning"]

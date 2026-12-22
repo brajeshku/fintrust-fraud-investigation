@@ -129,6 +129,7 @@ class PolicyRetrieval(BaseModel):
     abstained: bool
     abstention_reason: str | None = None
     citations: list[PolicyCitation] = Field(default_factory=list)
+    retrieval_method: str = "lexical"
 
 
 class TransactionDeviceEvidence(BaseModel):
