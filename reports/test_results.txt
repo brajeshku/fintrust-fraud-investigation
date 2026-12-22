@@ -1,5 +1,6 @@
-........................................................................ [ 50%]
-........................................................................ [100%]
+........................................................................ [ 49%]
+........................................................................ [ 99%]
+.                                                                        [100%]
 ================================ tests coverage ================================
 _______________ coverage: platform linux, python 3.11.18-final-0 _______________
 
@@ -16,7 +17,7 @@ src/fintrust/api/routes/audit.py                30      2    93%
 src/fintrust/api/routes/auth.py                 46      1    98%
 src/fintrust/api/routes/cases.py                43      0   100%
 src/fintrust/api/routes/metrics.py              11      0   100%
-src/fintrust/config.py                          64      0   100%
+src/fintrust/config.py                          65      0   100%
 src/fintrust/domain/__init__.py                  0      0   100%
 src/fintrust/domain/schemas.py                 167      0   100%
 src/fintrust/genai/__init__.py                   0      0   100%
@@ -41,9 +42,9 @@ src/fintrust/security/guardrails.py             19      0   100%
 src/fintrust/services/__init__.py                0      0   100%
 src/fintrust/services/case_service.py          152     10    93%
 src/fintrust/services/kpis.py                   40      0   100%
-src/fintrust/services/worker.py                 62      3    95%
+src/fintrust/services/worker.py                 79      3    96%
 src/fintrust/tools/__init__.py                   0      0   100%
 src/fintrust/tools/evidence.py                  67      2    97%
 ----------------------------------------------------------------
-TOTAL                                         1749     63    96%
-144 passed in 22.96s
+TOTAL                                         1767     63    96%
+145 passed in 25.33s
