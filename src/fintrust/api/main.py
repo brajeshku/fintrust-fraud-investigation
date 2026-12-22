@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import logging
 import uuid
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -54,8 +56,23 @@ OPENAPI_TAGS = [
 ]
 
 
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    s = get_settings()
+    worker = None
+    if s.processing_mode == "async" and s.embedded_worker:
+        from fintrust.services.worker import build_worker
+
+        worker = build_worker()
+        worker.start(s.worker_poll_seconds)
+    yield
+    if worker:
+        worker.stop()
+
+
 def create_app() -> FastAPI:
     app = FastAPI(
+        lifespan=lifespan,
         title="FinTrust Bank - Fraud Investigation & Dispute Resolution API",
         version=__version__,
         description=API_DESCRIPTION,
@@ -110,6 +127,8 @@ def create_app() -> FastAPI:
             "approved_tools": list(APPROVED_TOOLS),
             "policy_chunks": len(get_policy_index().chunks),
             "simulated_outages": sorted(s.outage_set),
+            "processing_mode": s.processing_mode,
+            "policy_retrieval": get_policy_index().method,
         }
 
     for r in (auth.router, cases.router, audit.router):

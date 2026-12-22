@@ -18,6 +18,10 @@ class Settings(BaseSettings):
     env: Literal["dev", "test", "prod"] = "dev"
     database_url: str = f"sqlite:///{PROJECT_ROOT / 'var' / 'fintrust.db'}"
     checkpoint_db_path: str = str(PROJECT_ROOT / "var" / "langgraph_checkpoints.db")
+    # sync: investigation runs inside the request (201). async: request enqueues (202) and a worker drains the queue.
+    processing_mode: Literal["sync", "async"] = "sync"
+    embedded_worker: bool = True  # in async mode, run a worker thread inside the API process
+    worker_poll_seconds: float = 1.0
     adk_session_db_path: str = str(PROJECT_ROOT / "var" / "adk_sessions.db")
     fixtures_dir: Path = PROJECT_ROOT / "data" / "fixtures"
     policies_dir: Path = PROJECT_ROOT / "data" / "policies"

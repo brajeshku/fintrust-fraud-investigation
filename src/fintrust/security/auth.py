@@ -23,6 +23,7 @@ class Role(str, Enum):
     ANALYST = "analyst"
     AUDITOR = "auditor"
     ADMIN = "admin"
+    SYSTEM = "system"  # non-interactive service identity (investigation worker); cannot log in
 
 
 @dataclass(frozen=True)

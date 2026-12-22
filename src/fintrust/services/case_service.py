@@ -76,7 +76,8 @@ class CaseService:
         return f"BFS-FRD-{uuid.uuid4().int % 10**8:08d}"
 
     # ------------------------------------------------------------- workflow steps 1-7
-    def submit(self, complaint: ComplaintIn, p: Principal) -> tuple[CaseRecord, InvestigationReport | None]:
+    def submit(self, complaint: ComplaintIn, p: Principal, enqueue: bool = False) -> tuple[CaseRecord, InvestigationReport | None]:
+        """Create the case. ``enqueue=False`` investigates inline; ``True`` queues it for the worker (async mode)."""
         if p.role == Role.CUSTOMER and complaint.customer_id != p.customer_id:
             self._audit(p, "ACCESS_DENIED", complaint.case_id, reason="customer_id mismatch on submission")
             self.db.commit()
@@ -101,6 +102,11 @@ class CaseService:
         self._audit(
             p, "CASE_CREATED", case_id, runtime=runtime_name, allegation_type=rec.allegation_type, transaction_id=rec.transaction_id
         )
+        if enqueue:
+            rec.status = CaseStatus.QUEUED.value
+            self._audit(p, "INVESTIGATION_QUEUED", case_id, runtime=runtime_name)
+            self.db.commit()
+            return rec, None
         self.db.commit()
         report = self._run_investigation(rec, runtime_name, p, primary=True)
         return rec, report
@@ -246,6 +252,8 @@ class CaseService:
     # ------------------------------------------------------------- read models
     def customer_view(self, rec: CaseRecord) -> CaseCustomerView:
         msgs = {
+            CaseStatus.QUEUED.value: "Your dispute has been received and is being prepared for review.",
+            CaseStatus.INVESTIGATING.value: "Your dispute has been received and is being prepared for review.",
             CaseStatus.PENDING_HUMAN_REVIEW.value: "Your dispute is being reviewed by a FinTrust fraud analyst.",
             CaseStatus.CLOSED_APPROVED.value: "An analyst has reviewed your dispute and routed it for resolution.",
             CaseStatus.CLOSED_REROUTED.value: "An analyst has reviewed your dispute and routed it for resolution.",

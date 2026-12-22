@@ -2,9 +2,10 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from fastapi import APIRouter, Depends, Query, status
+from fastapi import APIRouter, Depends, Query, Response, status
 
 from fintrust.api.deps import get_service, require_roles
+from fintrust.config import get_settings
 from fintrust.domain.schemas import AuditEventOut, CaseStatus, ComplaintIn, ReviewDecisionIn, ReviewOut
 from fintrust.security.auth import Principal, Role
 from fintrust.services.case_service import CaseService
@@ -23,15 +24,25 @@ ANY_ROLE = (Role.CUSTOMER, Role.ANALYST, Role.AUDITOR, Role.ADMIN)
     "",
     status_code=status.HTTP_201_CREATED,
     summary="Submit a dispute and run the AI investigation",
-    responses={**AUTH_ERRORS, 422: {"description": "Validation failed (strict schema)"}},
+    responses={
+        **AUTH_ERRORS,
+        202: {"description": "Accepted and queued for the investigation worker (FINTRUST_PROCESSING_MODE=async)"},
+        422: {"description": "Validation failed (strict schema)"},
+    },
 )
 def submit_complaint(
     body: ComplaintIn,
+    response: Response,
     p: Principal = Depends(require_roles(Role.CUSTOMER, Role.ANALYST, Role.ADMIN)),
     svc: CaseService = Depends(get_service),
 ) -> dict[str, Any]:
-    """Workflow steps 1-7: validate, create the case, run the selected runtime, pause for human review."""
-    rec, report = svc.submit(body, p)
+    """Workflow steps 1-7: validate, create the case, run the selected runtime, pause for human review.
+
+    In async mode the case is queued (202) and the worker runs the investigation; poll `GET /cases/{case_id}`."""
+    queued = get_settings().processing_mode == "async"
+    rec, report = svc.submit(body, p, enqueue=queued)
+    if queued:
+        response.status_code = status.HTTP_202_ACCEPTED
     out: dict[str, Any] = {"case_id": rec.case_id, "status": rec.status, "runtime": rec.runtime}
     if p.role != Role.CUSTOMER and report is not None:
         out |= {"recommended_route": report.recommended_route, "review_priority": report.review_priority, "human_review_required": True}
