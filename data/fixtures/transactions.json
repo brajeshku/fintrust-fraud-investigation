@@ -1,0 +1,20 @@
+{
+  "_notice": "SYNTHETIC TRAINING DATA - FinTrust Bank capstone. Not real customers or transactions.",
+  "transactions": [
+    {"transaction_id": "TXN-98765", "customer_id": "CUST-1024", "amount": 45000.0, "currency": "INR", "channel": "CARD_ONLINE",
+     "merchant_or_beneficiary": "QuickBuy Electronics Online", "merchant_category": "5732", "timestamp": "2026-11-28T22:41:07+05:30",
+     "status": "SETTLED", "transaction_location": "Mumbai", "card_present": false, "device_id": "DEV-77X1", "auth_method": "3DS_OTP", "source_id": "CORE-LEDGER/TXN-98765"},
+    {"transaction_id": "TXN-55501", "customer_id": "CUST-2048", "amount": 3499.0, "currency": "INR", "channel": "CARD_POS",
+     "merchant_or_beneficiary": "FreshMart Supermarket", "merchant_category": "5411", "timestamp": "2026-12-02T18:05:11+05:30",
+     "status": "SETTLED", "transaction_location": "Pune", "card_present": true, "device_id": "POS-FM-0091", "auth_method": "CHIP_PIN", "source_id": "CORE-LEDGER/TXN-55501"},
+    {"transaction_id": "TXN-55502", "customer_id": "CUST-2048", "amount": 3499.0, "currency": "INR", "channel": "CARD_POS",
+     "merchant_or_beneficiary": "FreshMart Supermarket", "merchant_category": "5411", "timestamp": "2026-12-02T18:06:02+05:30",
+     "status": "SETTLED", "transaction_location": "Pune", "card_present": true, "device_id": "POS-FM-0091", "auth_method": "CHIP_PIN", "source_id": "CORE-LEDGER/TXN-55502"},
+    {"transaction_id": "TXN-70001", "customer_id": "CUST-3072", "amount": 1200.0, "currency": "INR", "channel": "UPI",
+     "merchant_or_beneficiary": "Ravi Kumar (VPA ravi@okfin)", "merchant_category": "P2P", "timestamp": "2026-12-05T09:15:44+05:30",
+     "status": "SETTLED", "transaction_location": "Chennai", "card_present": false, "device_id": "DEV-C3P0", "auth_method": "UPI_PIN", "source_id": "UPI-SWITCH/TXN-70001"},
+    {"transaction_id": "TXN-80001", "customer_id": "CUST-4096", "amount": 98000.0, "currency": "INR", "channel": "CRYPTO_GATEWAY",
+     "merchant_or_beneficiary": "CoinNova Exchange", "merchant_category": "6051", "timestamp": "2026-12-08T02:12:00+05:30",
+     "status": "SETTLED", "transaction_location": "Singapore", "card_present": false, "device_id": "DEV-Z9Q4", "auth_method": "NONE_RECORDED", "source_id": "GATEWAY/TXN-80001"}
+  ]
+}

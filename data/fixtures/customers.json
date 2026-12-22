@@ -1,0 +1,12 @@
+{
+  "_notice": "SYNTHETIC TRAINING DATA",
+  "customers": [
+    {"customer_id": "CUST-1024", "name": "A. Sharma (synthetic)", "home_city": "Bengaluru", "segment": "RETAIL", "kyc_status": "VERIFIED",
+     "prior_disputes": [], "verified_confirmations": [{"type": "LOCATION_ATTESTATION", "detail": "Customer confirmed via registered phone call they were in Bengaluru on 2026-11-28", "source_id": "CRM/CALL-88123"}]},
+    {"customer_id": "CUST-2048", "name": "R. Iyer (synthetic)", "home_city": "Pune", "segment": "RETAIL", "kyc_status": "VERIFIED",
+     "prior_disputes": [{"dispute_id": "DSP-301", "type": "duplicate", "outcome": "RESOLVED_MERCHANT_REVERSAL", "date": "2025-06-14"}], "verified_confirmations": []},
+    {"customer_id": "CUST-3072", "name": "M. Nair (synthetic)", "home_city": "Chennai", "segment": "RETAIL", "kyc_status": "VERIFIED",
+     "prior_disputes": [{"dispute_id": "DSP-410", "type": "unauthorized", "outcome": "CUSTOMER_WITHDREW", "date": "2026-01-03"}, {"dispute_id": "DSP-455", "type": "unauthorized", "outcome": "REJECTED_CUSTOMER_AUTHORISED", "date": "2026-05-21"}], "verified_confirmations": []},
+    {"customer_id": "CUST-4096", "name": "S. Gupta (synthetic)", "home_city": "Delhi", "segment": "PREMIER", "kyc_status": "VERIFIED", "prior_disputes": [], "verified_confirmations": []}
+  ]
+}

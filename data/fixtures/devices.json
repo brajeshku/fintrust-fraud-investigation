@@ -1,0 +1,16 @@
+{
+  "_notice": "SYNTHETIC TRAINING DATA",
+  "devices": [
+    {"customer_id": "CUST-1024", "device_id": "DEV-11A2", "label": "Customer Android phone", "recognized": true, "first_seen": "2024-03-11", "registered_city": "Bengaluru"},
+    {"customer_id": "CUST-2048", "device_id": "DEV-2B48", "label": "Customer iPhone", "recognized": true, "first_seen": "2023-08-01", "registered_city": "Pune"},
+    {"customer_id": "CUST-3072", "device_id": "DEV-C3P0", "label": "Customer Android phone", "recognized": true, "first_seen": "2022-01-19", "registered_city": "Chennai"},
+    {"customer_id": "CUST-4096", "device_id": "DEV-4K96", "label": "Customer laptop", "recognized": true, "first_seen": "2025-02-02", "registered_city": "Delhi"}
+  ],
+  "authentication_events": [
+    {"event_id": "AUTH-5001", "customer_id": "CUST-1024", "transaction_id": "TXN-98765", "device_id": "DEV-77X1", "method": "3DS_OTP", "result": "PENDING_CONFIRMATION", "ip_city": "Mumbai", "timestamp": "2026-11-28T22:40:51+05:30"},
+    {"event_id": "LOGIN-5000", "customer_id": "CUST-1024", "transaction_id": null, "device_id": "DEV-11A2", "method": "APP_BIOMETRIC", "result": "SUCCESS", "ip_city": "Bengaluru", "timestamp": "2026-11-28T21:02:13+05:30"},
+    {"event_id": "AUTH-6001", "customer_id": "CUST-2048", "transaction_id": "TXN-55501", "device_id": "POS-FM-0091", "method": "CHIP_PIN", "result": "SUCCESS", "ip_city": "Pune", "timestamp": "2026-12-02T18:05:09+05:30"},
+    {"event_id": "AUTH-6002", "customer_id": "CUST-2048", "transaction_id": "TXN-55502", "device_id": "POS-FM-0091", "method": "CHIP_PIN", "result": "SUCCESS", "ip_city": "Pune", "timestamp": "2026-12-02T18:06:00+05:30"},
+    {"event_id": "AUTH-7001", "customer_id": "CUST-3072", "transaction_id": "TXN-70001", "device_id": "DEV-C3P0", "method": "UPI_PIN", "result": "SUCCESS", "ip_city": "Chennai", "timestamp": "2026-12-05T09:15:40+05:30"}
+  ]
+}
