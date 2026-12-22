@@ -12,7 +12,7 @@ All tests run offline with synthetic fixtures; each test gets an isolated SQLite
 | `test_policy_rag.py` | Chunk metadata, semantic embeddings (384-d), paraphrase retrieval vs lexical, abstention on all out-of-scope queries, retrieval-quality targets (top-1 = recall@3 = 1.0, false citations = 0), lexical fallback, policy-injection quarantine |
 | `test_openapi_swagger.py` | `/` → `/docs`, Swagger/ReDoc served, OAuth2 password flow + security on protected routes, examples valid, Authorize → submit → review end to end |
 | `test_adk_persistence.py` | ADK sessions in SQLite: pending approval survives a restart, gate closes after decision, no replay |
-| `test_async_worker.py` | Async mode: 202 + `QUEUED`, worker claims exactly once, audit chain intact, embedded worker thread |
+| `test_async_worker.py` | Async mode: 202 + `QUEUED`, worker claims exactly once, expired claim lease requeued after a worker crash, audit chain intact, embedded worker thread |
 | `test_governance_extensions.py` | Signed audit anchors detect a full chain rewrite and anchor-log tampering; hashed identity store; OIDC/JWKS (issuer, audience, role, no `system`); KPIs + SLA breach |
 | `test_streamlit_ui.py` | Streamlit AppTest: login, safety banner, customer submission (neutral view), analyst human gate, auditor chain/anchors/KPIs |
 | `test_evidence_tools.py` | Evidence/source IDs, ownership, outage behaviour, read-only fixtures |

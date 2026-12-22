@@ -22,6 +22,7 @@ class Settings(BaseSettings):
     processing_mode: Literal["sync", "async"] = "sync"
     embedded_worker: bool = True  # in async mode, run a worker thread inside the API process
     worker_poll_seconds: float = 1.0
+    worker_lease_seconds: float = 600.0
     adk_session_db_path: str = str(PROJECT_ROOT / "var" / "adk_sessions.db")
     fixtures_dir: Path = PROJECT_ROOT / "data" / "fixtures"
     policies_dir: Path = PROJECT_ROOT / "data" / "policies"

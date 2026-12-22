@@ -62,3 +62,29 @@ def test_embedded_worker_thread_drains_queue(monkeypatch, complaint_payload):
                 break
             time.sleep(0.05)
         assert c.get(f"/api/v1/cases/{cid}", headers=cust).json()["status"] == "PENDING_HUMAN_REVIEW"
+
+
+def test_expired_claim_is_requeued_after_worker_crash(async_client, complaint_payload):
+    from datetime import timedelta
+
+    from sqlalchemy import update
+
+    from fintrust.persistence.db import CaseRecord, utcnow
+
+    c = async_client
+    cust = _login(c, "cust1024", "Customer@1024")
+    cid = c.post("/api/v1/cases", json=complaint_payload, headers=cust).json()["case_id"]
+    worker = build_worker()
+    assert worker._claim() == cid  # claimed, then the worker "crashes" before investigating
+    assert worker.requeue_expired() == []  # lease still valid: not stolen from a live worker
+    with get_database().SessionLocal() as db:
+        db.execute(update(CaseRecord).where(CaseRecord.case_id == cid).values(updated_at=utcnow() - timedelta(hours=1)))
+        db.commit()
+    assert worker.requeue_expired() == [cid]
+    assert worker.drain() == [cid]
+    analyst = _login(c, "analyst.priya", "Analyst@123")
+    assert c.get(f"/api/v1/cases/{cid}", headers=analyst).json()["status"] == "PENDING_HUMAN_REVIEW"
+    actions = [e["action"] for e in c.get(f"/api/v1/cases/{cid}/audit", headers=analyst).json()]
+    assert "INVESTIGATION_REQUEUED" in actions
+    with get_database().SessionLocal() as db:
+        assert verify_audit_chain(db)["valid"]
