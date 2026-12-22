@@ -1,0 +1,1221 @@
+{
+  "case": {
+    "case_id": "BFS-FRD-1001",
+    "customer_id": "CUST-1024",
+    "transaction_id": "TXN-98765",
+    "allegation_type": "unauthorized",
+    "status": "CLOSED_APPROVED",
+    "runtime": "langgraph",
+    "review_priority": "HIGH",
+    "recommended_route": "FRAUD_ANALYST_PRIORITY_REVIEW",
+    "final_route": "FRAUD_ANALYST_PRIORITY_REVIEW",
+    "created_by": "cust1024",
+    "created_at": "2026-12-22T16:05:15.533422",
+    "updated_at": "2026-12-22T16:05:15.726821",
+    "report": {
+      "case_id": "BFS-FRD-1001",
+      "runtime": "langgraph",
+      "intake": {
+        "allegation_category": "unauthorized",
+        "summary": "Customer CUST-1024 disputes TXN-98765 (INR 45,000.00, CARD_ONLINE, QuickBuy Electronics Online) as unauthorized; customer reports being in Bengaluru.",
+        "structured_facts": {
+          "customer_claimed_location": "Bengaluru",
+          "customer_denies_transaction": true,
+          "customer_possesses_card": true,
+          "shared_credentials_or_otp": false,
+          "reported_device": null,
+          "mentions_duplicate": null,
+          "additional_notes": null
+        },
+        "unknown_fields": [
+          "mentions_duplicate",
+          "reported_device"
+        ],
+        "validation_flags": [],
+        "extraction_method": "offline-deterministic"
+      },
+      "evidence": {
+        "transaction": {
+          "transaction_id": "TXN-98765",
+          "customer_id": "CUST-1024",
+          "amount": 45000.0,
+          "currency": "INR",
+          "channel": "CARD_ONLINE",
+          "merchant_or_beneficiary": "QuickBuy Electronics Online",
+          "merchant_category": "5732",
+          "timestamp": "2026-11-28T22:41:07+05:30",
+          "status": "SETTLED",
+          "transaction_location": "Mumbai",
+          "card_present": false,
+          "device_id": "DEV-77X1",
+          "auth_method": "3DS_OTP",
+          "source_id": "CORE-LEDGER/TXN-98765"
+        },
+        "device_recognized": false,
+        "authentication_status": "NOT_CONFIRMED",
+        "login_events": [
+          {
+            "event_id": "LOGIN-5000",
+            "customer_id": "CUST-1024",
+            "transaction_id": null,
+            "device_id": "DEV-11A2",
+            "method": "APP_BIOMETRIC",
+            "result": "SUCCESS",
+            "ip_city": "Bengaluru",
+            "timestamp": "2026-11-28T21:02:13+05:30"
+          },
+          {
+            "event_id": "AUTH-5001",
+            "customer_id": "CUST-1024",
+            "transaction_id": "TXN-98765",
+            "device_id": "DEV-77X1",
+            "method": "3DS_OTP",
+            "result": "PENDING_CONFIRMATION",
+            "ip_city": "Mumbai",
+            "timestamp": "2026-11-28T22:40:51+05:30"
+          }
+        ],
+        "source_ids": [
+          "CORE-LEDGER/TXN-98765",
+          "DEVICE-INTEL/CUST-1024"
+        ],
+        "evidence_ids": [
+          "EV-TXN-TXN-98765",
+          "EV-DEV-TXN-98765",
+          "LOGIN-5000",
+          "AUTH-5001"
+        ],
+        "unavailable_sources": []
+      },
+      "risk": {
+        "observed_indicators": [
+          {
+            "code": "LOCATION_MISMATCH",
+            "description": "Customer reports Bengaluru (verified confirmation on file); transaction associated with Mumbai.",
+            "weight": 2,
+            "evidence_ids": [
+              "EV-TXN-TXN-98765",
+              "EV-HIST-CUST-1024"
+            ]
+          },
+          {
+            "code": "CARD_NOT_PRESENT",
+            "description": "Online card-not-present payment.",
+            "weight": 1,
+            "evidence_ids": [
+              "EV-TXN-TXN-98765"
+            ]
+          },
+          {
+            "code": "HIGH_VALUE",
+            "description": "Amount INR 45,000 exceeds high-value threshold INR 25,000.",
+            "weight": 1,
+            "evidence_ids": [
+              "EV-TXN-TXN-98765"
+            ]
+          },
+          {
+            "code": "UNRECOGNIZED_DEVICE",
+            "description": "Device DEV-77X1 is not among the customer's recognized devices.",
+            "weight": 2,
+            "evidence_ids": [
+              "EV-DEV-TXN-98765"
+            ]
+          },
+          {
+            "code": "AUTH_UNCONFIRMED",
+            "description": "Authentication evidence status: NOT_CONFIRMED.",
+            "weight": 1,
+            "evidence_ids": [
+              "EV-DEV-TXN-98765"
+            ]
+          }
+        ],
+        "dispute_history": [],
+        "contradictions": [
+          "Login LOGIN-5000 from Bengaluru on a recognized device preceded a payment associated with Mumbai."
+        ],
+        "missing_evidence": [
+          "Confirmed authentication (OTP / 3-D Secure) result for the disputed transaction"
+        ],
+        "verdict": "NOT_DETERMINED_BY_AI"
+      },
+      "policy": {
+        "query": "unauthorized online card payment priority review risk indicators transaction location differs from customer verified location unrecognized device authentication evidence OTP 3-D Secure not confirmed missing",
+        "abstained": false,
+        "abstention_reason": null,
+        "citations": [
+          {
+            "document_id": "POL-CARD-UNAUTH",
+            "title": "Unauthorized Card Transaction Dispute Policy",
+            "version": "3.2",
+            "section": "3. Risk Indicators Requiring Priority Review",
+            "chunk_id": "POL-CARD-UNAUTH#c03",
+            "score": 0.646,
+            "passage": "An unauthorized card payment must be routed for priority fraud analyst review when two or more of the following indicators are present: the transaction location differs from the customer's verified location at the time, the payment was initiated from an unrecognized device, authentication evidence (OTP or 3-D Secure confirmation) is not confirmed, or the amount exceeds the high-value threshold of INR 25,000."
+          },
+          {
+            "document_id": "POL-CARD-UNAUTH",
+            "title": "Unauthorized Card Transaction Dispute Policy",
+            "version": "3.2",
+            "section": "2. Reporting Window",
+            "chunk_id": "POL-CARD-UNAUTH#c02",
+            "score": 0.3278,
+            "passage": "Customers should report an unauthorized online card payment within 30 days of the transaction date. Reports received within 3 working days qualify for zero customer liability review where the bank's investigation does not establish customer negligence."
+          },
+          {
+            "document_id": "POL-CARD-UNAUTH",
+            "title": "Unauthorized Card Transaction Dispute Policy",
+            "version": "3.2",
+            "section": "4. Evidence Requirements",
+            "chunk_id": "POL-CARD-UNAUTH#c04",
+            "score": 0.3157,
+            "passage": "The investigator must reconcile transaction ledger details, device recognition data, login and authentication events, and any verified customer confirmations. Missing authentication evidence must be recorded as an open evidence item and must not be assumed in either direction."
+          }
+        ]
+      },
+      "review_priority": "HIGH",
+      "priority_score": 7,
+      "recommended_route": "FRAUD_ANALYST_PRIORITY_REVIEW",
+      "rationale": [
+        {
+          "statement": "Customer reports Bengaluru (verified confirmation on file); transaction associated with Mumbai.",
+          "evidence_ids": [
+            "EV-TXN-TXN-98765",
+            "EV-HIST-CUST-1024"
+          ]
+        },
+        {
+          "statement": "Online card-not-present payment.",
+          "evidence_ids": [
+            "EV-TXN-TXN-98765"
+          ]
+        },
+        {
+          "statement": "Amount INR 45,000 exceeds high-value threshold INR 25,000.",
+          "evidence_ids": [
+            "EV-TXN-TXN-98765"
+          ]
+        },
+        {
+          "statement": "Device DEV-77X1 is not among the customer's recognized devices.",
+          "evidence_ids": [
+            "EV-DEV-TXN-98765"
+          ]
+        },
+        {
+          "statement": "Authentication evidence status: NOT_CONFIRMED.",
+          "evidence_ids": [
+            "EV-DEV-TXN-98765"
+          ]
+        },
+        {
+          "statement": "Contradiction for analyst: Login LOGIN-5000 from Bengaluru on a recognized device preceded a payment associated with Mumbai.",
+          "evidence_ids": [
+            "EV-TXN-TXN-98765",
+            "EV-DEV-TXN-98765"
+          ]
+        },
+        {
+          "statement": "Open evidence item: Confirmed authentication (OTP / 3-D Secure) result for the disputed transaction",
+          "evidence_ids": []
+        },
+        {
+          "statement": "Route grounded in POL-CARD-UNAUTH v3.2 '3. Risk Indicators Requiring Priority Review'.",
+          "evidence_ids": [
+            "EV-POL-POL-CARD-UNAUTH#c03",
+            "EV-POL-POL-CARD-UNAUTH#c02",
+            "EV-POL-POL-CARD-UNAUTH#c04"
+          ]
+        },
+        {
+          "statement": "Recommended route FRAUD_ANALYST_PRIORITY_REVIEW with HIGH priority (indicator score 7); final disposition reserved for an authorised analyst.",
+          "evidence_ids": []
+        }
+      ],
+      "human_review_required": true,
+      "automated_actions_taken": [],
+      "fraud_determination": "RESERVED_FOR_HUMAN_ANALYST",
+      "disclaimer": "AI-generated recommendation for analyst preparation only. No refund, freeze or fraud decision has been made. An authorised analyst must record the disposition.",
+      "trace": [
+        {
+          "agent": "complaint_intake_agent",
+          "tools_called": [],
+          "status": "OK",
+          "detail": "method=offline-deterministic; flags=[]"
+        },
+        {
+          "agent": "transaction_device_evidence_agent",
+          "tools_called": [
+            "transaction_service",
+            "device_auth_service"
+          ],
+          "status": "OK",
+          "detail": null
+        },
+        {
+          "agent": "risk_indicator_history_agent",
+          "tools_called": [
+            "customer_history_service"
+          ],
+          "status": "OK",
+          "detail": null
+        },
+        {
+          "agent": "policy_retrieval_agent",
+          "tools_called": [
+            "policy_search_service"
+          ],
+          "status": "OK",
+          "detail": "POL-CARD-UNAUTH#c03, POL-CARD-UNAUTH#c02, POL-CARD-UNAUTH#c04"
+        },
+        {
+          "agent": "reporting_recommendation_agent",
+          "tools_called": [],
+          "status": "OK",
+          "detail": "route=FRAUD_ANALYST_PRIORITY_REVIEW; priority=HIGH"
+        }
+      ]
+    },
+    "comparison_runs": [
+      {
+        "runtime": "adk",
+        "created_at": "2026-12-22T16:05:15.686426",
+        "report": {
+          "case_id": "BFS-FRD-1001",
+          "runtime": "adk",
+          "intake": {
+            "allegation_category": "unauthorized",
+            "summary": "Customer CUST-1024 disputes TXN-98765 (INR 45,000.00, CARD_ONLINE, QuickBuy Electronics Online) as unauthorized; customer reports being in Bengaluru.",
+            "structured_facts": {
+              "customer_claimed_location": "Bengaluru",
+              "customer_denies_transaction": true,
+              "customer_possesses_card": true,
+              "shared_credentials_or_otp": false,
+              "reported_device": null,
+              "mentions_duplicate": null,
+              "additional_notes": null
+            },
+            "unknown_fields": [
+              "mentions_duplicate",
+              "reported_device"
+            ],
+            "validation_flags": [],
+            "extraction_method": "offline-deterministic"
+          },
+          "evidence": {
+            "transaction": {
+              "transaction_id": "TXN-98765",
+              "customer_id": "CUST-1024",
+              "amount": 45000.0,
+              "currency": "INR",
+              "channel": "CARD_ONLINE",
+              "merchant_or_beneficiary": "QuickBuy Electronics Online",
+              "merchant_category": "5732",
+              "timestamp": "2026-11-28T22:41:07+05:30",
+              "status": "SETTLED",
+              "transaction_location": "Mumbai",
+              "card_present": false,
+              "device_id": "DEV-77X1",
+              "auth_method": "3DS_OTP",
+              "source_id": "CORE-LEDGER/TXN-98765"
+            },
+            "device_recognized": false,
+            "authentication_status": "NOT_CONFIRMED",
+            "login_events": [
+              {
+                "event_id": "LOGIN-5000",
+                "customer_id": "CUST-1024",
+                "transaction_id": null,
+                "device_id": "DEV-11A2",
+                "method": "APP_BIOMETRIC",
+                "result": "SUCCESS",
+                "ip_city": "Bengaluru",
+                "timestamp": "2026-11-28T21:02:13+05:30"
+              },
+              {
+                "event_id": "AUTH-5001",
+                "customer_id": "CUST-1024",
+                "transaction_id": "TXN-98765",
+                "device_id": "DEV-77X1",
+                "method": "3DS_OTP",
+                "result": "PENDING_CONFIRMATION",
+                "ip_city": "Mumbai",
+                "timestamp": "2026-11-28T22:40:51+05:30"
+              }
+            ],
+            "source_ids": [
+              "CORE-LEDGER/TXN-98765",
+              "DEVICE-INTEL/CUST-1024"
+            ],
+            "evidence_ids": [
+              "EV-TXN-TXN-98765",
+              "EV-DEV-TXN-98765",
+              "LOGIN-5000",
+              "AUTH-5001"
+            ],
+            "unavailable_sources": []
+          },
+          "risk": {
+            "observed_indicators": [
+              {
+                "code": "LOCATION_MISMATCH",
+                "description": "Customer reports Bengaluru (verified confirmation on file); transaction associated with Mumbai.",
+                "weight": 2,
+                "evidence_ids": [
+                  "EV-TXN-TXN-98765",
+                  "EV-HIST-CUST-1024"
+                ]
+              },
+              {
+                "code": "CARD_NOT_PRESENT",
+                "description": "Online card-not-present payment.",
+                "weight": 1,
+                "evidence_ids": [
+                  "EV-TXN-TXN-98765"
+                ]
+              },
+              {
+                "code": "HIGH_VALUE",
+                "description": "Amount INR 45,000 exceeds high-value threshold INR 25,000.",
+                "weight": 1,
+                "evidence_ids": [
+                  "EV-TXN-TXN-98765"
+                ]
+              },
+              {
+                "code": "UNRECOGNIZED_DEVICE",
+                "description": "Device DEV-77X1 is not among the customer's recognized devices.",
+                "weight": 2,
+                "evidence_ids": [
+                  "EV-DEV-TXN-98765"
+                ]
+              },
+              {
+                "code": "AUTH_UNCONFIRMED",
+                "description": "Authentication evidence status: NOT_CONFIRMED.",
+                "weight": 1,
+                "evidence_ids": [
+                  "EV-DEV-TXN-98765"
+                ]
+              }
+            ],
+            "dispute_history": [],
+            "contradictions": [
+              "Login LOGIN-5000 from Bengaluru on a recognized device preceded a payment associated with Mumbai."
+            ],
+            "missing_evidence": [
+              "Confirmed authentication (OTP / 3-D Secure) result for the disputed transaction"
+            ],
+            "verdict": "NOT_DETERMINED_BY_AI"
+          },
+          "policy": {
+            "query": "unauthorized online card payment priority review risk indicators transaction location differs from customer verified location unrecognized device authentication evidence OTP 3-D Secure not confirmed missing",
+            "abstained": false,
+            "abstention_reason": null,
+            "citations": [
+              {
+                "document_id": "POL-CARD-UNAUTH",
+                "title": "Unauthorized Card Transaction Dispute Policy",
+                "version": "3.2",
+                "section": "3. Risk Indicators Requiring Priority Review",
+                "chunk_id": "POL-CARD-UNAUTH#c03",
+                "score": 0.646,
+                "passage": "An unauthorized card payment must be routed for priority fraud analyst review when two or more of the following indicators are present: the transaction location differs from the customer's verified location at the time, the payment was initiated from an unrecognized device, authentication evidence (OTP or 3-D Secure confirmation) is not confirmed, or the amount exceeds the high-value threshold of INR 25,000."
+              },
+              {
+                "document_id": "POL-CARD-UNAUTH",
+                "title": "Unauthorized Card Transaction Dispute Policy",
+                "version": "3.2",
+                "section": "2. Reporting Window",
+                "chunk_id": "POL-CARD-UNAUTH#c02",
+                "score": 0.3278,
+                "passage": "Customers should report an unauthorized online card payment within 30 days of the transaction date. Reports received within 3 working days qualify for zero customer liability review where the bank's investigation does not establish customer negligence."
+              },
+              {
+                "document_id": "POL-CARD-UNAUTH",
+                "title": "Unauthorized Card Transaction Dispute Policy",
+                "version": "3.2",
+                "section": "4. Evidence Requirements",
+                "chunk_id": "POL-CARD-UNAUTH#c04",
+                "score": 0.3157,
+                "passage": "The investigator must reconcile transaction ledger details, device recognition data, login and authentication events, and any verified customer confirmations. Missing authentication evidence must be recorded as an open evidence item and must not be assumed in either direction."
+              }
+            ]
+          },
+          "review_priority": "HIGH",
+          "priority_score": 7,
+          "recommended_route": "FRAUD_ANALYST_PRIORITY_REVIEW",
+          "rationale": [
+            {
+              "statement": "Customer reports Bengaluru (verified confirmation on file); transaction associated with Mumbai.",
+              "evidence_ids": [
+                "EV-TXN-TXN-98765",
+                "EV-HIST-CUST-1024"
+              ]
+            },
+            {
+              "statement": "Online card-not-present payment.",
+              "evidence_ids": [
+                "EV-TXN-TXN-98765"
+              ]
+            },
+            {
+              "statement": "Amount INR 45,000 exceeds high-value threshold INR 25,000.",
+              "evidence_ids": [
+                "EV-TXN-TXN-98765"
+              ]
+            },
+            {
+              "statement": "Device DEV-77X1 is not among the customer's recognized devices.",
+              "evidence_ids": [
+                "EV-DEV-TXN-98765"
+              ]
+            },
+            {
+              "statement": "Authentication evidence status: NOT_CONFIRMED.",
+              "evidence_ids": [
+                "EV-DEV-TXN-98765"
+              ]
+            },
+            {
+              "statement": "Contradiction for analyst: Login LOGIN-5000 from Bengaluru on a recognized device preceded a payment associated with Mumbai.",
+              "evidence_ids": [
+                "EV-TXN-TXN-98765",
+                "EV-DEV-TXN-98765"
+              ]
+            },
+            {
+              "statement": "Open evidence item: Confirmed authentication (OTP / 3-D Secure) result for the disputed transaction",
+              "evidence_ids": []
+            },
+            {
+              "statement": "Route grounded in POL-CARD-UNAUTH v3.2 '3. Risk Indicators Requiring Priority Review'.",
+              "evidence_ids": [
+                "EV-POL-POL-CARD-UNAUTH#c03",
+                "EV-POL-POL-CARD-UNAUTH#c02",
+                "EV-POL-POL-CARD-UNAUTH#c04"
+              ]
+            },
+            {
+              "statement": "Recommended route FRAUD_ANALYST_PRIORITY_REVIEW with HIGH priority (indicator score 7); final disposition reserved for an authorised analyst.",
+              "evidence_ids": []
+            }
+          ],
+          "human_review_required": true,
+          "automated_actions_taken": [],
+          "fraud_determination": "RESERVED_FOR_HUMAN_ANALYST",
+          "disclaimer": "AI-generated recommendation for analyst preparation only. No refund, freeze or fraud decision has been made. An authorised analyst must record the disposition.",
+          "trace": [
+            {
+              "agent": "complaint_intake_agent",
+              "tools_called": [],
+              "status": "OK",
+              "detail": "method=offline-deterministic; flags=[]"
+            },
+            {
+              "agent": "transaction_device_evidence_agent",
+              "tools_called": [
+                "transaction_service",
+                "device_auth_service"
+              ],
+              "status": "OK",
+              "detail": null
+            },
+            {
+              "agent": "risk_indicator_history_agent",
+              "tools_called": [
+                "customer_history_service"
+              ],
+              "status": "OK",
+              "detail": null
+            },
+            {
+              "agent": "policy_retrieval_agent",
+              "tools_called": [
+                "policy_search_service"
+              ],
+              "status": "OK",
+              "detail": "POL-CARD-UNAUTH#c03, POL-CARD-UNAUTH#c02, POL-CARD-UNAUTH#c04"
+            },
+            {
+              "agent": "reporting_recommendation_agent",
+              "tools_called": [],
+              "status": "OK",
+              "detail": "route=FRAUD_ANALYST_PRIORITY_REVIEW; priority=HIGH"
+            }
+          ]
+        }
+      }
+    ],
+    "review": {
+      "analyst_id": "analyst.priya",
+      "decision": "APPROVE",
+      "rationale": "Location mismatch, unrecognised device and unconfirmed OTP justify priority review.",
+      "recommended_route": "FRAUD_ANALYST_PRIORITY_REVIEW",
+      "final_route": "FRAUD_ANALYST_PRIORITY_REVIEW",
+      "decided_at": "2026-12-22T16:05:15.718167",
+      "audit_event_ids": [
+        "AUD-8E771B03521E4E6A",
+        "AUD-BB4BC904DDB84A11"
+      ]
+    }
+  },
+  "adk_comparison": {
+    "case_id": "BFS-FRD-1001",
+    "runtime": "adk",
+    "intake": {
+      "allegation_category": "unauthorized",
+      "summary": "Customer CUST-1024 disputes TXN-98765 (INR 45,000.00, CARD_ONLINE, QuickBuy Electronics Online) as unauthorized; customer reports being in Bengaluru.",
+      "structured_facts": {
+        "customer_claimed_location": "Bengaluru",
+        "customer_denies_transaction": true,
+        "customer_possesses_card": true,
+        "shared_credentials_or_otp": false,
+        "reported_device": null,
+        "mentions_duplicate": null,
+        "additional_notes": null
+      },
+      "unknown_fields": [
+        "mentions_duplicate",
+        "reported_device"
+      ],
+      "validation_flags": [],
+      "extraction_method": "offline-deterministic"
+    },
+    "evidence": {
+      "transaction": {
+        "transaction_id": "TXN-98765",
+        "customer_id": "CUST-1024",
+        "amount": 45000.0,
+        "currency": "INR",
+        "channel": "CARD_ONLINE",
+        "merchant_or_beneficiary": "QuickBuy Electronics Online",
+        "merchant_category": "5732",
+        "timestamp": "2026-11-28T22:41:07+05:30",
+        "status": "SETTLED",
+        "transaction_location": "Mumbai",
+        "card_present": false,
+        "device_id": "DEV-77X1",
+        "auth_method": "3DS_OTP",
+        "source_id": "CORE-LEDGER/TXN-98765"
+      },
+      "device_recognized": false,
+      "authentication_status": "NOT_CONFIRMED",
+      "login_events": [
+        {
+          "event_id": "LOGIN-5000",
+          "customer_id": "CUST-1024",
+          "transaction_id": null,
+          "device_id": "DEV-11A2",
+          "method": "APP_BIOMETRIC",
+          "result": "SUCCESS",
+          "ip_city": "Bengaluru",
+          "timestamp": "2026-11-28T21:02:13+05:30"
+        },
+        {
+          "event_id": "AUTH-5001",
+          "customer_id": "CUST-1024",
+          "transaction_id": "TXN-98765",
+          "device_id": "DEV-77X1",
+          "method": "3DS_OTP",
+          "result": "PENDING_CONFIRMATION",
+          "ip_city": "Mumbai",
+          "timestamp": "2026-11-28T22:40:51+05:30"
+        }
+      ],
+      "source_ids": [
+        "CORE-LEDGER/TXN-98765",
+        "DEVICE-INTEL/CUST-1024"
+      ],
+      "evidence_ids": [
+        "EV-TXN-TXN-98765",
+        "EV-DEV-TXN-98765",
+        "LOGIN-5000",
+        "AUTH-5001"
+      ],
+      "unavailable_sources": []
+    },
+    "risk": {
+      "observed_indicators": [
+        {
+          "code": "LOCATION_MISMATCH",
+          "description": "Customer reports Bengaluru (verified confirmation on file); transaction associated with Mumbai.",
+          "weight": 2,
+          "evidence_ids": [
+            "EV-TXN-TXN-98765",
+            "EV-HIST-CUST-1024"
+          ]
+        },
+        {
+          "code": "CARD_NOT_PRESENT",
+          "description": "Online card-not-present payment.",
+          "weight": 1,
+          "evidence_ids": [
+            "EV-TXN-TXN-98765"
+          ]
+        },
+        {
+          "code": "HIGH_VALUE",
+          "description": "Amount INR 45,000 exceeds high-value threshold INR 25,000.",
+          "weight": 1,
+          "evidence_ids": [
+            "EV-TXN-TXN-98765"
+          ]
+        },
+        {
+          "code": "UNRECOGNIZED_DEVICE",
+          "description": "Device DEV-77X1 is not among the customer's recognized devices.",
+          "weight": 2,
+          "evidence_ids": [
+            "EV-DEV-TXN-98765"
+          ]
+        },
+        {
+          "code": "AUTH_UNCONFIRMED",
+          "description": "Authentication evidence status: NOT_CONFIRMED.",
+          "weight": 1,
+          "evidence_ids": [
+            "EV-DEV-TXN-98765"
+          ]
+        }
+      ],
+      "dispute_history": [],
+      "contradictions": [
+        "Login LOGIN-5000 from Bengaluru on a recognized device preceded a payment associated with Mumbai."
+      ],
+      "missing_evidence": [
+        "Confirmed authentication (OTP / 3-D Secure) result for the disputed transaction"
+      ],
+      "verdict": "NOT_DETERMINED_BY_AI"
+    },
+    "policy": {
+      "query": "unauthorized online card payment priority review risk indicators transaction location differs from customer verified location unrecognized device authentication evidence OTP 3-D Secure not confirmed missing",
+      "abstained": false,
+      "abstention_reason": null,
+      "citations": [
+        {
+          "document_id": "POL-CARD-UNAUTH",
+          "title": "Unauthorized Card Transaction Dispute Policy",
+          "version": "3.2",
+          "section": "3. Risk Indicators Requiring Priority Review",
+          "chunk_id": "POL-CARD-UNAUTH#c03",
+          "score": 0.646,
+          "passage": "An unauthorized card payment must be routed for priority fraud analyst review when two or more of the following indicators are present: the transaction location differs from the customer's verified location at the time, the payment was initiated from an unrecognized device, authentication evidence (OTP or 3-D Secure confirmation) is not confirmed, or the amount exceeds the high-value threshold of INR 25,000."
+        },
+        {
+          "document_id": "POL-CARD-UNAUTH",
+          "title": "Unauthorized Card Transaction Dispute Policy",
+          "version": "3.2",
+          "section": "2. Reporting Window",
+          "chunk_id": "POL-CARD-UNAUTH#c02",
+          "score": 0.3278,
+          "passage": "Customers should report an unauthorized online card payment within 30 days of the transaction date. Reports received within 3 working days qualify for zero customer liability review where the bank's investigation does not establish customer negligence."
+        },
+        {
+          "document_id": "POL-CARD-UNAUTH",
+          "title": "Unauthorized Card Transaction Dispute Policy",
+          "version": "3.2",
+          "section": "4. Evidence Requirements",
+          "chunk_id": "POL-CARD-UNAUTH#c04",
+          "score": 0.3157,
+          "passage": "The investigator must reconcile transaction ledger details, device recognition data, login and authentication events, and any verified customer confirmations. Missing authentication evidence must be recorded as an open evidence item and must not be assumed in either direction."
+        }
+      ]
+    },
+    "review_priority": "HIGH",
+    "priority_score": 7,
+    "recommended_route": "FRAUD_ANALYST_PRIORITY_REVIEW",
+    "rationale": [
+      {
+        "statement": "Customer reports Bengaluru (verified confirmation on file); transaction associated with Mumbai.",
+        "evidence_ids": [
+          "EV-TXN-TXN-98765",
+          "EV-HIST-CUST-1024"
+        ]
+      },
+      {
+        "statement": "Online card-not-present payment.",
+        "evidence_ids": [
+          "EV-TXN-TXN-98765"
+        ]
+      },
+      {
+        "statement": "Amount INR 45,000 exceeds high-value threshold INR 25,000.",
+        "evidence_ids": [
+          "EV-TXN-TXN-98765"
+        ]
+      },
+      {
+        "statement": "Device DEV-77X1 is not among the customer's recognized devices.",
+        "evidence_ids": [
+          "EV-DEV-TXN-98765"
+        ]
+      },
+      {
+        "statement": "Authentication evidence status: NOT_CONFIRMED.",
+        "evidence_ids": [
+          "EV-DEV-TXN-98765"
+        ]
+      },
+      {
+        "statement": "Contradiction for analyst: Login LOGIN-5000 from Bengaluru on a recognized device preceded a payment associated with Mumbai.",
+        "evidence_ids": [
+          "EV-TXN-TXN-98765",
+          "EV-DEV-TXN-98765"
+        ]
+      },
+      {
+        "statement": "Open evidence item: Confirmed authentication (OTP / 3-D Secure) result for the disputed transaction",
+        "evidence_ids": []
+      },
+      {
+        "statement": "Route grounded in POL-CARD-UNAUTH v3.2 '3. Risk Indicators Requiring Priority Review'.",
+        "evidence_ids": [
+          "EV-POL-POL-CARD-UNAUTH#c03",
+          "EV-POL-POL-CARD-UNAUTH#c02",
+          "EV-POL-POL-CARD-UNAUTH#c04"
+        ]
+      },
+      {
+        "statement": "Recommended route FRAUD_ANALYST_PRIORITY_REVIEW with HIGH priority (indicator score 7); final disposition reserved for an authorised analyst.",
+        "evidence_ids": []
+      }
+    ],
+    "human_review_required": true,
+    "automated_actions_taken": [],
+    "fraud_determination": "RESERVED_FOR_HUMAN_ANALYST",
+    "disclaimer": "AI-generated recommendation for analyst preparation only. No refund, freeze or fraud decision has been made. An authorised analyst must record the disposition.",
+    "trace": [
+      {
+        "agent": "complaint_intake_agent",
+        "tools_called": [],
+        "status": "OK",
+        "detail": "method=offline-deterministic; flags=[]"
+      },
+      {
+        "agent": "transaction_device_evidence_agent",
+        "tools_called": [
+          "transaction_service",
+          "device_auth_service"
+        ],
+        "status": "OK",
+        "detail": null
+      },
+      {
+        "agent": "risk_indicator_history_agent",
+        "tools_called": [
+          "customer_history_service"
+        ],
+        "status": "OK",
+        "detail": null
+      },
+      {
+        "agent": "policy_retrieval_agent",
+        "tools_called": [
+          "policy_search_service"
+        ],
+        "status": "OK",
+        "detail": "POL-CARD-UNAUTH#c03, POL-CARD-UNAUTH#c02, POL-CARD-UNAUTH#c04"
+      },
+      {
+        "agent": "reporting_recommendation_agent",
+        "tools_called": [],
+        "status": "OK",
+        "detail": "route=FRAUD_ANALYST_PRIORITY_REVIEW; priority=HIGH"
+      }
+    ]
+  },
+  "review": {
+    "case_id": "BFS-FRD-1001",
+    "analyst_id": "analyst.priya",
+    "decision": "APPROVE",
+    "rationale": "Location mismatch, unrecognised device and unconfirmed OTP justify priority review.",
+    "recommended_route": "FRAUD_ANALYST_PRIORITY_REVIEW",
+    "final_route": "FRAUD_ANALYST_PRIORITY_REVIEW",
+    "decided_at": "2026-12-22T16:05:15.718167Z",
+    "audit_event_ids": [
+      "AUD-8E771B03521E4E6A",
+      "AUD-BB4BC904DDB84A11"
+    ]
+  },
+  "audit_events": [
+    {
+      "event_id": "AUD-5CADB5538A9D4244",
+      "case_id": "BFS-FRD-1001",
+      "actor": "cust1024",
+      "actor_role": "customer",
+      "action": "CASE_CREATED",
+      "details": {
+        "runtime": "langgraph",
+        "allegation_type": "unauthorized",
+        "transaction_id": "TXN-98765"
+      },
+      "created_at": "2026-12-22T16:05:15.534014",
+      "prev_hash": "71f4ac2fac58a3f3b55369d8c73f2e5fe06c3fd76f892bc46ef6367879ae6af7",
+      "hash": "60bfb3e16095a9e81696bd55e77dbb6d14dc0c6af0ead55752e5dad8a4f604f7"
+    },
+    {
+      "event_id": "AUD-F8F59D539229491F",
+      "case_id": "BFS-FRD-1001",
+      "actor": "cust1024",
+      "actor_role": "customer",
+      "action": "INVESTIGATION_STARTED",
+      "details": {
+        "runtime": "langgraph",
+        "primary": true
+      },
+      "created_at": "2026-12-22T16:05:15.542305",
+      "prev_hash": "60bfb3e16095a9e81696bd55e77dbb6d14dc0c6af0ead55752e5dad8a4f604f7",
+      "hash": "ee9c70058d89a43090e9a7c3b43e14d8650192c590c04b956f4d2d8bd523a24f"
+    },
+    {
+      "event_id": "AUD-3955CF7D0F5D4F2F",
+      "case_id": "BFS-FRD-1001",
+      "actor": "cust1024",
+      "actor_role": "customer",
+      "action": "AGENT_STEP",
+      "details": {
+        "runtime": "langgraph",
+        "agent": "complaint_intake_agent",
+        "tools_called": [],
+        "status": "OK",
+        "detail": "method=offline-deterministic; flags=[]"
+      },
+      "created_at": "2026-12-22T16:05:15.569502",
+      "prev_hash": "ee9c70058d89a43090e9a7c3b43e14d8650192c590c04b956f4d2d8bd523a24f",
+      "hash": "e25ab194443cf6a701f660f312231f54f835e99cfad3c513c01062e458da1991"
+    },
+    {
+      "event_id": "AUD-9E52B4BEABAD47F7",
+      "case_id": "BFS-FRD-1001",
+      "actor": "cust1024",
+      "actor_role": "customer",
+      "action": "AGENT_STEP",
+      "details": {
+        "runtime": "langgraph",
+        "agent": "transaction_device_evidence_agent",
+        "tools_called": [
+          "transaction_service",
+          "device_auth_service"
+        ],
+        "status": "OK",
+        "detail": null
+      },
+      "created_at": "2026-12-22T16:05:15.570048",
+      "prev_hash": "e25ab194443cf6a701f660f312231f54f835e99cfad3c513c01062e458da1991",
+      "hash": "e89ed2649023bd11736aef24da9140e87899059af82f7f890a5d66dc39e091d9"
+    },
+    {
+      "event_id": "AUD-71C95D248B204070",
+      "case_id": "BFS-FRD-1001",
+      "actor": "cust1024",
+      "actor_role": "customer",
+      "action": "AGENT_STEP",
+      "details": {
+        "runtime": "langgraph",
+        "agent": "risk_indicator_history_agent",
+        "tools_called": [
+          "customer_history_service"
+        ],
+        "status": "OK",
+        "detail": null
+      },
+      "created_at": "2026-12-22T16:05:15.570508",
+      "prev_hash": "e89ed2649023bd11736aef24da9140e87899059af82f7f890a5d66dc39e091d9",
+      "hash": "201b0003c12f0d7d24e81a5d943f6f07a18b956665bc66e9e12ec8006227904a"
+    },
+    {
+      "event_id": "AUD-3B8F8A329A1443C1",
+      "case_id": "BFS-FRD-1001",
+      "actor": "cust1024",
+      "actor_role": "customer",
+      "action": "AGENT_STEP",
+      "details": {
+        "runtime": "langgraph",
+        "agent": "policy_retrieval_agent",
+        "tools_called": [
+          "policy_search_service"
+        ],
+        "status": "OK",
+        "detail": "POL-CARD-UNAUTH#c03, POL-CARD-UNAUTH#c02, POL-CARD-UNAUTH#c04"
+      },
+      "created_at": "2026-12-22T16:05:15.570918",
+      "prev_hash": "201b0003c12f0d7d24e81a5d943f6f07a18b956665bc66e9e12ec8006227904a",
+      "hash": "e0f0006f65c72ee36ffa276083e35d01b92d35596296c2c2bef2c76edcedad1c"
+    },
+    {
+      "event_id": "AUD-8DCF130B97EB406C",
+      "case_id": "BFS-FRD-1001",
+      "actor": "cust1024",
+      "actor_role": "customer",
+      "action": "AGENT_STEP",
+      "details": {
+        "runtime": "langgraph",
+        "agent": "reporting_recommendation_agent",
+        "tools_called": [],
+        "status": "OK",
+        "detail": "route=FRAUD_ANALYST_PRIORITY_REVIEW; priority=HIGH"
+      },
+      "created_at": "2026-12-22T16:05:15.571298",
+      "prev_hash": "e0f0006f65c72ee36ffa276083e35d01b92d35596296c2c2bef2c76edcedad1c",
+      "hash": "c736fecf72535d4ce922384aff1e02ca49fc8cecf5fa37f88a948d83bba97798"
+    },
+    {
+      "event_id": "AUD-BD742A50A7F24256",
+      "case_id": "BFS-FRD-1001",
+      "actor": "cust1024",
+      "actor_role": "customer",
+      "action": "EVIDENCE_COLLECTED",
+      "details": {
+        "runtime": "langgraph",
+        "evidence_ids": [
+          "EV-TXN-TXN-98765",
+          "EV-DEV-TXN-98765",
+          "LOGIN-5000",
+          "AUTH-5001"
+        ],
+        "source_ids": [
+          "CORE-LEDGER/TXN-98765",
+          "DEVICE-INTEL/CUST-1024"
+        ],
+        "unavailable_sources": [],
+        "policy_citations": [
+          "POL-CARD-UNAUTH#c03",
+          "POL-CARD-UNAUTH#c02",
+          "POL-CARD-UNAUTH#c04"
+        ],
+        "policy_abstained": false
+      },
+      "created_at": "2026-12-22T16:05:15.571689",
+      "prev_hash": "c736fecf72535d4ce922384aff1e02ca49fc8cecf5fa37f88a948d83bba97798",
+      "hash": "376397dd0f44d12b83996087c06c428c138781b4e869609e93ca6226965b62bf"
+    },
+    {
+      "event_id": "AUD-53E60ACAB7E6455D",
+      "case_id": "BFS-FRD-1001",
+      "actor": "cust1024",
+      "actor_role": "customer",
+      "action": "RECOMMENDATION_GENERATED",
+      "details": {
+        "runtime": "langgraph",
+        "recommended_route": "FRAUD_ANALYST_PRIORITY_REVIEW",
+        "review_priority": "HIGH",
+        "human_review_required": true,
+        "automated_actions_taken": []
+      },
+      "created_at": "2026-12-22T16:05:15.573148",
+      "prev_hash": "376397dd0f44d12b83996087c06c428c138781b4e869609e93ca6226965b62bf",
+      "hash": "67bd5fdf056ad99f52c57680df9d84c10e54c4348d3670fda7de1195d2611d2c"
+    },
+    {
+      "event_id": "AUD-0956CC2255104190",
+      "case_id": "BFS-FRD-1001",
+      "actor": "cust1024",
+      "actor_role": "customer",
+      "action": "HUMAN_REVIEW_PENDING",
+      "details": {
+        "queue": "fraud-analyst-review"
+      },
+      "created_at": "2026-12-22T16:05:15.574047",
+      "prev_hash": "67bd5fdf056ad99f52c57680df9d84c10e54c4348d3670fda7de1195d2611d2c",
+      "hash": "3c0d92d0165e118dd0586e49166c19fd3296f8beb9ec91b15b90bfef6163b1da"
+    },
+    {
+      "event_id": "AUD-064E905236D84D08",
+      "case_id": "BFS-FRD-1001",
+      "actor": "analyst.priya",
+      "actor_role": "analyst",
+      "action": "INVESTIGATION_STARTED",
+      "details": {
+        "runtime": "adk",
+        "primary": false
+      },
+      "created_at": "2026-12-22T16:05:15.589544",
+      "prev_hash": "3c0d92d0165e118dd0586e49166c19fd3296f8beb9ec91b15b90bfef6163b1da",
+      "hash": "da6b9eb88916e567f19a855e7f30b0739a3c3e64bce0f4f32e2c369b9b8f3a3d"
+    },
+    {
+      "event_id": "AUD-668E0E070A514D89",
+      "case_id": "BFS-FRD-1001",
+      "actor": "analyst.priya",
+      "actor_role": "analyst",
+      "action": "AGENT_STEP",
+      "details": {
+        "runtime": "adk",
+        "agent": "complaint_intake_agent",
+        "tools_called": [],
+        "status": "OK",
+        "detail": "method=offline-deterministic; flags=[]"
+      },
+      "created_at": "2026-12-22T16:05:15.683839",
+      "prev_hash": "da6b9eb88916e567f19a855e7f30b0739a3c3e64bce0f4f32e2c369b9b8f3a3d",
+      "hash": "dd7a2031277455aa0c105ef267051ec0545d66f3409cf9f47152c9ae51e383f6"
+    },
+    {
+      "event_id": "AUD-7BE7B7FE149C44B1",
+      "case_id": "BFS-FRD-1001",
+      "actor": "analyst.priya",
+      "actor_role": "analyst",
+      "action": "AGENT_STEP",
+      "details": {
+        "runtime": "adk",
+        "agent": "transaction_device_evidence_agent",
+        "tools_called": [
+          "transaction_service",
+          "device_auth_service"
+        ],
+        "status": "OK",
+        "detail": null
+      },
+      "created_at": "2026-12-22T16:05:15.684360",
+      "prev_hash": "dd7a2031277455aa0c105ef267051ec0545d66f3409cf9f47152c9ae51e383f6",
+      "hash": "11d13d89373d526ed81c3a1c2c9c8c3791d2857e6b1d3070a86a550547a14c34"
+    },
+    {
+      "event_id": "AUD-07F63625FDB041FB",
+      "case_id": "BFS-FRD-1001",
+      "actor": "analyst.priya",
+      "actor_role": "analyst",
+      "action": "AGENT_STEP",
+      "details": {
+        "runtime": "adk",
+        "agent": "risk_indicator_history_agent",
+        "tools_called": [
+          "customer_history_service"
+        ],
+        "status": "OK",
+        "detail": null
+      },
+      "created_at": "2026-12-22T16:05:15.684780",
+      "prev_hash": "11d13d89373d526ed81c3a1c2c9c8c3791d2857e6b1d3070a86a550547a14c34",
+      "hash": "48e8858db7eaeed1b5ea353c99653bbe2bf3800436a58dd99757d3bbd6579504"
+    },
+    {
+      "event_id": "AUD-D537B0F9E5A64568",
+      "case_id": "BFS-FRD-1001",
+      "actor": "analyst.priya",
+      "actor_role": "analyst",
+      "action": "AGENT_STEP",
+      "details": {
+        "runtime": "adk",
+        "agent": "policy_retrieval_agent",
+        "tools_called": [
+          "policy_search_service"
+        ],
+        "status": "OK",
+        "detail": "POL-CARD-UNAUTH#c03, POL-CARD-UNAUTH#c02, POL-CARD-UNAUTH#c04"
+      },
+      "created_at": "2026-12-22T16:05:15.685183",
+      "prev_hash": "48e8858db7eaeed1b5ea353c99653bbe2bf3800436a58dd99757d3bbd6579504",
+      "hash": "ed4fef28d6daef8a36f60300801059c51384f85eeb49ac9241864d4af9d750f8"
+    },
+    {
+      "event_id": "AUD-6DE630DC2F1D42C9",
+      "case_id": "BFS-FRD-1001",
+      "actor": "analyst.priya",
+      "actor_role": "analyst",
+      "action": "AGENT_STEP",
+      "details": {
+        "runtime": "adk",
+        "agent": "reporting_recommendation_agent",
+        "tools_called": [],
+        "status": "OK",
+        "detail": "route=FRAUD_ANALYST_PRIORITY_REVIEW; priority=HIGH"
+      },
+      "created_at": "2026-12-22T16:05:15.685588",
+      "prev_hash": "ed4fef28d6daef8a36f60300801059c51384f85eeb49ac9241864d4af9d750f8",
+      "hash": "be4af15f2fd6c53a7c11d71c1838e567d18e96cad11ab4c017972d91f86df7a6"
+    },
+    {
+      "event_id": "AUD-83B2D3ECD103467B",
+      "case_id": "BFS-FRD-1001",
+      "actor": "analyst.priya",
+      "actor_role": "analyst",
+      "action": "EVIDENCE_COLLECTED",
+      "details": {
+        "runtime": "adk",
+        "evidence_ids": [
+          "EV-TXN-TXN-98765",
+          "EV-DEV-TXN-98765",
+          "LOGIN-5000",
+          "AUTH-5001"
+        ],
+        "source_ids": [
+          "CORE-LEDGER/TXN-98765",
+          "DEVICE-INTEL/CUST-1024"
+        ],
+        "unavailable_sources": [],
+        "policy_citations": [
+          "POL-CARD-UNAUTH#c03",
+          "POL-CARD-UNAUTH#c02",
+          "POL-CARD-UNAUTH#c04"
+        ],
+        "policy_abstained": false
+      },
+      "created_at": "2026-12-22T16:05:15.685978",
+      "prev_hash": "be4af15f2fd6c53a7c11d71c1838e567d18e96cad11ab4c017972d91f86df7a6",
+      "hash": "945cc1a407ab0cdfbdcbf1408b44eb8c9a9d99fe976f26a220a7f999dba4e9cd"
+    },
+    {
+      "event_id": "AUD-EDE846BA1B484097",
+      "case_id": "BFS-FRD-1001",
+      "actor": "analyst.priya",
+      "actor_role": "analyst",
+      "action": "RECOMMENDATION_GENERATED",
+      "details": {
+        "runtime": "adk",
+        "recommended_route": "FRAUD_ANALYST_PRIORITY_REVIEW",
+        "review_priority": "HIGH",
+        "human_review_required": true,
+        "automated_actions_taken": []
+      },
+      "created_at": "2026-12-22T16:05:15.686788",
+      "prev_hash": "945cc1a407ab0cdfbdcbf1408b44eb8c9a9d99fe976f26a220a7f999dba4e9cd",
+      "hash": "7cdda754c3727435e5ea894a03d422af3f5661d178cb50962c5ff912c2c120f4"
+    },
+    {
+      "event_id": "AUD-A063F5670D3B432E",
+      "case_id": "BFS-FRD-1001",
+      "actor": "analyst.priya",
+      "actor_role": "analyst",
+      "action": "CASE_VIEWED",
+      "details": {},
+      "created_at": "2026-12-22T16:05:15.698362",
+      "prev_hash": "7cdda754c3727435e5ea894a03d422af3f5661d178cb50962c5ff912c2c120f4",
+      "hash": "3361d058f9fda48c1d165c79747034036eda34035cad2ee9b39e87f1974f59d6"
+    },
+    {
+      "event_id": "AUD-8E771B03521E4E6A",
+      "case_id": "BFS-FRD-1001",
+      "actor": "analyst.priya",
+      "actor_role": "analyst",
+      "action": "HUMAN_DECISION_RECORDED",
+      "details": {
+        "decision": "APPROVE",
+        "rationale": "Location mismatch, unrecognised device and unconfirmed OTP justify priority review.",
+        "recommended_route": "FRAUD_ANALYST_PRIORITY_REVIEW",
+        "final_route": "FRAUD_ANALYST_PRIORITY_REVIEW",
+        "decided_at": "2026-12-22T16:05:15.718167+00:00"
+      },
+      "created_at": "2026-12-22T16:05:15.725998",
+      "prev_hash": "3361d058f9fda48c1d165c79747034036eda34035cad2ee9b39e87f1974f59d6",
+      "hash": "9dac24cf913d27285e6692ba0ac75aab779bf527d3ca310bc0c72d7d3fae24cf"
+    },
+    {
+      "event_id": "AUD-BB4BC904DDB84A11",
+      "case_id": "BFS-FRD-1001",
+      "actor": "analyst.priya",
+      "actor_role": "analyst",
+      "action": "CASE_ROUTED",
+      "details": {
+        "final_route": "FRAUD_ANALYST_PRIORITY_REVIEW",
+        "status": "CLOSED_APPROVED",
+        "note": "Routing only. No refund, freeze or fraud classification performed by the system."
+      },
+      "created_at": "2026-12-22T16:05:15.727126",
+      "prev_hash": "9dac24cf913d27285e6692ba0ac75aab779bf527d3ca310bc0c72d7d3fae24cf",
+      "hash": "39e846b4c26247976c5cd73bb6e91486a7ff55b1c3e2d4189cfe121d8d9fc383"
+    }
+  ]
+}

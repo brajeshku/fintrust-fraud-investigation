@@ -1,0 +1,61 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/ubuntu/repos/fintrust-fraud-investigation
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, langsmith-0.18.2, platformdirs-4.16.0, cov-7.1.0
+collected 105 items
+
+tests/test_api_security.py .....................                         [ 20%]
+tests/test_evidence_tools.py ......                                      [ 25%]
+tests/test_intake_genai.py ..............                                [ 39%]
+tests/test_llm_providers.py ....                                         [ 42%]
+tests/test_mcp_adapter.py .                                              [ 43%]
+tests/test_policy_rag.py .....                                           [ 48%]
+tests/test_runtimes_parity.py .........................................  [ 87%]
+tests/test_scenarios.py .............                                    [100%]
+
+- generated xml file: /home/ubuntu/repos/fintrust-fraud-investigation/reports/junit.xml -
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.11.18-final-0 _______________
+
+Name                                         Stmts   Miss  Cover
+----------------------------------------------------------------
+src/fintrust/__init__.py                         1      0   100%
+src/fintrust/agents/__init__.py                  0      0   100%
+src/fintrust/agents/specialists.py             149      3    98%
+src/fintrust/api/__init__.py                     0      0   100%
+src/fintrust/api/deps.py                        34      0   100%
+src/fintrust/api/main.py                        38      0   100%
+src/fintrust/api/routes/__init__.py              0      0   100%
+src/fintrust/api/routes/audit.py                17      2    88%
+src/fintrust/api/routes/auth.py                 38      1    97%
+src/fintrust/api/routes/cases.py                38      0   100%
+src/fintrust/config.py                          39      0   100%
+src/fintrust/domain/__init__.py                  0      0   100%
+src/fintrust/domain/schemas.py                 165      0   100%
+src/fintrust/genai/__init__.py                   0      0   100%
+src/fintrust/genai/intake.py                    78      1    99%
+src/fintrust/genai/llm.py                       46     10    78%
+src/fintrust/genai/prompts.py                    4      0   100%
+src/fintrust/mcp/__init__.py                     0      0   100%
+src/fintrust/mcp/server.py                      19      4    79%
+src/fintrust/persistence/__init__.py             0      0   100%
+src/fintrust/persistence/db.py                 116      0   100%
+src/fintrust/rag/__init__.py                     0      0   100%
+src/fintrust/rag/policy_index.py                69      1    99%
+src/fintrust/runtimes/__init__.py                0      0   100%
+src/fintrust/runtimes/adk_runtime.py            98      4    96%
+src/fintrust/runtimes/base.py                   22      0   100%
+src/fintrust/runtimes/factory.py                13      1    92%
+src/fintrust/runtimes/langgraph_runtime.py     107      2    98%
+src/fintrust/security/__init__.py                0      0   100%
+src/fintrust/security/auth.py                   49      0   100%
+src/fintrust/security/guardrails.py             16      0   100%
+src/fintrust/services/__init__.py                0      0   100%
+src/fintrust/services/case_service.py          149     11    93%
+src/fintrust/tools/__init__.py                   0      0   100%
+src/fintrust/tools/evidence.py                  67      2    97%
+----------------------------------------------------------------
+TOTAL                                         1372     42    97%
+============================= 105 passed in 12.15s =============================

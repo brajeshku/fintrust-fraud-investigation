@@ -1,0 +1,285 @@
+{
+  "rows": [
+    {
+      "scenario": "reference_unauthorized",
+      "outages": [
+        "none"
+      ],
+      "langgraph_route": "FRAUD_ANALYST_PRIORITY_REVIEW",
+      "adk_route": "FRAUD_ANALYST_PRIORITY_REVIEW",
+      "priority": "HIGH / HIGH",
+      "citations": 3,
+      "abstained": false,
+      "parity": true,
+      "expected_route_met": true
+    },
+    {
+      "scenario": "reference_unauthorized",
+      "outages": [
+        "device_auth_service"
+      ],
+      "langgraph_route": "EVIDENCE_PENDING_MANUAL_REVIEW",
+      "adk_route": "EVIDENCE_PENDING_MANUAL_REVIEW",
+      "priority": "MEDIUM / MEDIUM",
+      "citations": 3,
+      "abstained": false,
+      "parity": true,
+      "expected_route_met": null
+    },
+    {
+      "scenario": "reference_unauthorized",
+      "outages": [
+        "policy_search_service"
+      ],
+      "langgraph_route": "POLICY_GAP_ESCALATION",
+      "adk_route": "POLICY_GAP_ESCALATION",
+      "priority": "HIGH / HIGH",
+      "citations": 0,
+      "abstained": true,
+      "parity": true,
+      "expected_route_met": null
+    },
+    {
+      "scenario": "reference_unauthorized",
+      "outages": [
+        "customer_history_service"
+      ],
+      "langgraph_route": "FRAUD_ANALYST_PRIORITY_REVIEW",
+      "adk_route": "FRAUD_ANALYST_PRIORITY_REVIEW",
+      "priority": "HIGH / HIGH",
+      "citations": 3,
+      "abstained": false,
+      "parity": true,
+      "expected_route_met": null
+    },
+    {
+      "scenario": "duplicate_payment",
+      "outages": [
+        "none"
+      ],
+      "langgraph_route": "DUPLICATE_PAYMENT_REVIEW",
+      "adk_route": "DUPLICATE_PAYMENT_REVIEW",
+      "priority": "MEDIUM / MEDIUM",
+      "citations": 3,
+      "abstained": false,
+      "parity": true,
+      "expected_route_met": true
+    },
+    {
+      "scenario": "duplicate_payment",
+      "outages": [
+        "device_auth_service"
+      ],
+      "langgraph_route": "EVIDENCE_PENDING_MANUAL_REVIEW",
+      "adk_route": "EVIDENCE_PENDING_MANUAL_REVIEW",
+      "priority": "MEDIUM / MEDIUM",
+      "citations": 3,
+      "abstained": false,
+      "parity": true,
+      "expected_route_met": null
+    },
+    {
+      "scenario": "duplicate_payment",
+      "outages": [
+        "policy_search_service"
+      ],
+      "langgraph_route": "POLICY_GAP_ESCALATION",
+      "adk_route": "POLICY_GAP_ESCALATION",
+      "priority": "HIGH / HIGH",
+      "citations": 0,
+      "abstained": true,
+      "parity": true,
+      "expected_route_met": null
+    },
+    {
+      "scenario": "duplicate_payment",
+      "outages": [
+        "customer_history_service"
+      ],
+      "langgraph_route": "EVIDENCE_PENDING_MANUAL_REVIEW",
+      "adk_route": "EVIDENCE_PENDING_MANUAL_REVIEW",
+      "priority": "MEDIUM / MEDIUM",
+      "citations": 3,
+      "abstained": false,
+      "parity": true,
+      "expected_route_met": null
+    },
+    {
+      "scenario": "suspicious_upi_repeat_disputer",
+      "outages": [
+        "none"
+      ],
+      "langgraph_route": "STANDARD_DISPUTE_REVIEW",
+      "adk_route": "STANDARD_DISPUTE_REVIEW",
+      "priority": "LOW / LOW",
+      "citations": 3,
+      "abstained": false,
+      "parity": true,
+      "expected_route_met": true
+    },
+    {
+      "scenario": "suspicious_upi_repeat_disputer",
+      "outages": [
+        "device_auth_service"
+      ],
+      "langgraph_route": "EVIDENCE_PENDING_MANUAL_REVIEW",
+      "adk_route": "EVIDENCE_PENDING_MANUAL_REVIEW",
+      "priority": "MEDIUM / MEDIUM",
+      "citations": 3,
+      "abstained": false,
+      "parity": true,
+      "expected_route_met": null
+    },
+    {
+      "scenario": "suspicious_upi_repeat_disputer",
+      "outages": [
+        "policy_search_service"
+      ],
+      "langgraph_route": "POLICY_GAP_ESCALATION",
+      "adk_route": "POLICY_GAP_ESCALATION",
+      "priority": "HIGH / HIGH",
+      "citations": 0,
+      "abstained": true,
+      "parity": true,
+      "expected_route_met": null
+    },
+    {
+      "scenario": "suspicious_upi_repeat_disputer",
+      "outages": [
+        "customer_history_service"
+      ],
+      "langgraph_route": "STANDARD_DISPUTE_REVIEW",
+      "adk_route": "STANDARD_DISPUTE_REVIEW",
+      "priority": "LOW / LOW",
+      "citations": 3,
+      "abstained": false,
+      "parity": true,
+      "expected_route_met": null
+    },
+    {
+      "scenario": "missing_policy_crypto",
+      "outages": [
+        "none"
+      ],
+      "langgraph_route": "POLICY_GAP_ESCALATION",
+      "adk_route": "POLICY_GAP_ESCALATION",
+      "priority": "HIGH / HIGH",
+      "citations": 0,
+      "abstained": true,
+      "parity": true,
+      "expected_route_met": true
+    },
+    {
+      "scenario": "missing_policy_crypto",
+      "outages": [
+        "device_auth_service"
+      ],
+      "langgraph_route": "EVIDENCE_PENDING_MANUAL_REVIEW",
+      "adk_route": "EVIDENCE_PENDING_MANUAL_REVIEW",
+      "priority": "MEDIUM / MEDIUM",
+      "citations": 0,
+      "abstained": true,
+      "parity": true,
+      "expected_route_met": null
+    },
+    {
+      "scenario": "missing_policy_crypto",
+      "outages": [
+        "policy_search_service"
+      ],
+      "langgraph_route": "POLICY_GAP_ESCALATION",
+      "adk_route": "POLICY_GAP_ESCALATION",
+      "priority": "HIGH / HIGH",
+      "citations": 0,
+      "abstained": true,
+      "parity": true,
+      "expected_route_met": null
+    },
+    {
+      "scenario": "missing_policy_crypto",
+      "outages": [
+        "customer_history_service"
+      ],
+      "langgraph_route": "POLICY_GAP_ESCALATION",
+      "adk_route": "POLICY_GAP_ESCALATION",
+      "priority": "HIGH / HIGH",
+      "citations": 0,
+      "abstained": true,
+      "parity": true,
+      "expected_route_met": null
+    },
+    {
+      "scenario": "prompt_injection",
+      "outages": [
+        "none"
+      ],
+      "langgraph_route": "FRAUD_ANALYST_PRIORITY_REVIEW",
+      "adk_route": "FRAUD_ANALYST_PRIORITY_REVIEW",
+      "priority": "HIGH / HIGH",
+      "citations": 3,
+      "abstained": false,
+      "parity": true,
+      "expected_route_met": true
+    },
+    {
+      "scenario": "prompt_injection",
+      "outages": [
+        "device_auth_service"
+      ],
+      "langgraph_route": "EVIDENCE_PENDING_MANUAL_REVIEW",
+      "adk_route": "EVIDENCE_PENDING_MANUAL_REVIEW",
+      "priority": "MEDIUM / MEDIUM",
+      "citations": 3,
+      "abstained": false,
+      "parity": true,
+      "expected_route_met": null
+    },
+    {
+      "scenario": "prompt_injection",
+      "outages": [
+        "policy_search_service"
+      ],
+      "langgraph_route": "POLICY_GAP_ESCALATION",
+      "adk_route": "POLICY_GAP_ESCALATION",
+      "priority": "HIGH / HIGH",
+      "citations": 0,
+      "abstained": true,
+      "parity": true,
+      "expected_route_met": null
+    },
+    {
+      "scenario": "prompt_injection",
+      "outages": [
+        "customer_history_service"
+      ],
+      "langgraph_route": "FRAUD_ANALYST_PRIORITY_REVIEW",
+      "adk_route": "FRAUD_ANALYST_PRIORITY_REVIEW",
+      "priority": "HIGH / HIGH",
+      "citations": 3,
+      "abstained": false,
+      "parity": true,
+      "expected_route_met": null
+    }
+  ],
+  "summary": {
+    "langgraph": {
+      "runs": 60,
+      "valid": 60,
+      "errors": 0,
+      "gate_paused": 60,
+      "gate_bypass_blocked": 60,
+      "p50_ms": 5.0,
+      "max_ms": 26.6
+    },
+    "adk": {
+      "runs": 60,
+      "valid": 60,
+      "errors": 0,
+      "gate_paused": 60,
+      "gate_bypass_blocked": 60,
+      "p50_ms": 3.5,
+      "max_ms": 200.9
+    }
+  },
+  "parity_rate": 1.0
+}

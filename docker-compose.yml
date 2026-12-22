@@ -1,0 +1,21 @@
+services:
+  api:
+    build: .
+    env_file: [.env.example]
+    environment:
+      FINTRUST_DATABASE_URL: sqlite:////app/var/fintrust.db
+      FINTRUST_CHECKPOINT_DB_PATH: /app/var/langgraph_checkpoints.db
+    ports: ["8000:8000"]
+    volumes: ["fintrust-var:/app/var"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+  ui:
+    build: .
+    command: ["streamlit", "run", "ui/streamlit_app.py", "--server.port", "8501", "--server.address", "0.0.0.0"]
+    environment:
+      FINTRUST_API_URL: http://api:8000
+    ports: ["8501:8501"]
+    depends_on: [api]
+volumes:
+  fintrust-var:
