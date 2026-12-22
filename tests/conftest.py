@@ -15,6 +15,7 @@ SCENARIOS = json.loads((ROOT / "data/fixtures/scenarios.json").read_text())["sce
 def _isolated_env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
     monkeypatch.setenv("FINTRUST_DATABASE_URL", f"sqlite:///{tmp_path}/test.db")
     monkeypatch.setenv("FINTRUST_CHECKPOINT_DB_PATH", f"{tmp_path}/ckpt.db")
+    monkeypatch.setenv("FINTRUST_ADK_SESSION_DB_PATH", f"{tmp_path}/adk.db")
     monkeypatch.setenv("FINTRUST_LLM_PROVIDER", "offline")
     monkeypatch.delenv("FINTRUST_TOOL_OUTAGES", raising=False)
     from fintrust.api import deps

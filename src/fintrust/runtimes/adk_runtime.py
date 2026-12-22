@@ -1,19 +1,25 @@
 """Google ADK implementation: a coordinator (SequentialAgent) of specialised agents and an
 application-level approval gate. The ADK run always ends at the gate; closing a case requires
-`resume()` with a validated analyst decision, invoked only by the case service."""
+`resume()` with a validated analyst decision, invoked only by the case service.
+
+Session state (complaint, specialist outputs, report, gate flag, human decision) is persisted with
+ADK's DatabaseSessionService (SQLite via aiosqlite), keyed by case id, so a pending approval survives
+process restarts exactly like the LangGraph SQLite checkpoint."""
 
 from __future__ import annotations
 
 import asyncio
 import concurrent.futures
 import threading
+import uuid
 from collections.abc import AsyncGenerator, Coroutine
 from typing import Any, TypeVar
 
 from google.adk.agents import BaseAgent, SequentialAgent
 from google.adk.agents.invocation_context import InvocationContext
 from google.adk.events import Event, EventActions
-from google.adk.runners import InMemoryRunner
+from google.adk.runners import Runner
+from google.adk.sessions import BaseSessionService, DatabaseSessionService, InMemorySessionService
 from google.genai import types
 
 from fintrust.agents import specialists as sp
@@ -29,6 +35,7 @@ from fintrust.domain.schemas import (
 from fintrust.runtimes.base import HumanGateError, validate_human_decision
 
 APP_NAME = "fintrust_adk"
+USER_ID = "case-service"
 T = TypeVar("T")
 
 
@@ -156,42 +163,73 @@ def _run_sync(coro: Coroutine[Any, Any, T]) -> T:
 class AdkRuntime:
     name = "adk"
 
-    def __init__(self) -> None:
+    def __init__(self, session_db_path: str | None = None) -> None:
+        """``session_db_path`` enables persistent ADK sessions; ``None`` keeps sessions in memory (unit tests)."""
         self.coordinator = build_coordinator()
-        self._pending: dict[str, str] = {}  # case_id -> recommended route awaiting the gate
-        self._events: dict[str, list[str]] = {}
+        self._db_url = f"sqlite+aiosqlite:///{session_db_path}" if session_db_path else None
+        self._memory = InMemorySessionService() if self._db_url is None else None
         self._lock = threading.Lock()
 
+    def _service(self) -> BaseSessionService:
+        # A fresh async engine per call: each sync entry point runs its own event loop.
+        return self._memory or DatabaseSessionService(db_url=self._db_url)
+
+    async def _close(self, svc: BaseSessionService) -> None:
+        if svc is not self._memory and isinstance(svc, DatabaseSessionService):
+            await svc.close()
+
     async def _ainvestigate(self, case_id: str, complaint: ComplaintIn, outages: set[str] | None) -> InvestigationReport:
-        runner = InMemoryRunner(agent=self.coordinator, app_name=APP_NAME)
-        state: dict[str, Any] = {"case_id": case_id, "complaint": complaint.model_dump(mode="json"), "trace": []}
-        if outages is not None:
-            state["outages"] = sorted(outages)
-        session = await runner.session_service.create_session(app_name=APP_NAME, user_id="case-service", state=state)
-        authors: list[str] = []
-        msg = types.Content(role="user", parts=[types.Part(text=f"Investigate case {case_id}")])
-        async for ev in runner.run_async(user_id="case-service", session_id=session.id, new_message=msg):
-            authors.append(ev.author)
-        final = await runner.session_service.get_session(app_name=APP_NAME, user_id="case-service", session_id=session.id)
-        if not final or not final.state.get("awaiting_human_review"):
-            raise RuntimeError("ADK coordinator did not reach the approval gate")
-        self._events[case_id] = authors
-        return InvestigationReport.model_validate(final.state["report"])
+        svc = self._service()
+        try:
+            runner = Runner(agent=self.coordinator, app_name=APP_NAME, session_service=svc)
+            state: dict[str, Any] = {"case_id": case_id, "complaint": complaint.model_dump(mode="json"), "trace": []}
+            if outages is not None:
+                state["outages"] = sorted(outages)
+            if await svc.get_session(app_name=APP_NAME, user_id=USER_ID, session_id=case_id):
+                await svc.delete_session(app_name=APP_NAME, user_id=USER_ID, session_id=case_id)  # re-investigation supersedes
+            await svc.create_session(app_name=APP_NAME, user_id=USER_ID, session_id=case_id, state=state)
+            msg = types.Content(role="user", parts=[types.Part(text=f"Investigate case {case_id}")])
+            async for _ in runner.run_async(user_id=USER_ID, session_id=case_id, new_message=msg):
+                pass
+            final = await svc.get_session(app_name=APP_NAME, user_id=USER_ID, session_id=case_id)
+            if not final or not final.state.get("awaiting_human_review"):
+                raise RuntimeError("ADK coordinator did not reach the approval gate")
+            return InvestigationReport.model_validate(final.state["report"])
+        finally:
+            await self._close(svc)
 
     def investigate(self, case_id: str, complaint: ComplaintIn, outages: set[str] | None = None) -> InvestigationReport:
-        report = _run_sync(self._ainvestigate(case_id, complaint, outages))
-        with self._lock:
-            self._pending[case_id] = report.recommended_route.value
-        return report
+        return _run_sync(self._ainvestigate(case_id, complaint, outages))
+
+    async def _aevents(self, case_id: str) -> list[str]:
+        svc = self._service()
+        try:
+            sess = await svc.get_session(app_name=APP_NAME, user_id=USER_ID, session_id=case_id)
+            return [e.author for e in sess.events if e.author != "user"] if sess else []
+        finally:
+            await self._close(svc)
 
     def agent_events(self, case_id: str) -> list[str]:
-        return self._events.get(case_id, [])
+        return _run_sync(self._aevents(case_id))
 
-    def resume(self, case_id: str, decision: dict[str, Any], recommended_route: str | None = None) -> dict[str, Any]:
-        with self._lock:
-            route = self._pending.get(case_id) or recommended_route
-            if route is None:
+    async def _aresume(self, case_id: str, decision: dict[str, Any]) -> dict[str, Any]:
+        svc = self._service()
+        try:
+            sess = await svc.get_session(app_name=APP_NAME, user_id=USER_ID, session_id=case_id)
+            if not sess or not sess.state.get("awaiting_human_review"):
                 raise HumanGateError(f"No ADK investigation for {case_id} is awaiting approval.")
-            rec = validate_human_decision(decision, route)
-            self._pending.pop(case_id, None)
-        return {**rec, "case_id": case_id, "runtime": "adk"}
+            rec = validate_human_decision(decision, sess.state["report"]["recommended_route"])
+            ev = Event(
+                author="human_analyst",
+                invocation_id=f"e-{uuid.uuid4().hex}",
+                content=types.Content(role="user", parts=[types.Part(text=f"{rec['decision']} by {decision.get('analyst_id')}")]),
+                actions=EventActions(state_delta={"awaiting_human_review": False, "human_decision": rec}),
+            )
+            await svc.append_event(sess, ev)
+            return {**rec, "case_id": case_id, "runtime": "adk"}
+        finally:
+            await self._close(svc)
+
+    def resume(self, case_id: str, decision: dict[str, Any]) -> dict[str, Any]:
+        with self._lock:
+            return _run_sync(self._aresume(case_id, decision))

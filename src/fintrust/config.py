@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     env: Literal["dev", "test", "prod"] = "dev"
     database_url: str = f"sqlite:///{PROJECT_ROOT / 'var' / 'fintrust.db'}"
     checkpoint_db_path: str = str(PROJECT_ROOT / "var" / "langgraph_checkpoints.db")
+    adk_session_db_path: str = str(PROJECT_ROOT / "var" / "adk_sessions.db")
     fixtures_dir: Path = PROJECT_ROOT / "data" / "fixtures"
     policies_dir: Path = PROJECT_ROOT / "data" / "policies"
 

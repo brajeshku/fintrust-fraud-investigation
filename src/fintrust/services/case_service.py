@@ -197,10 +197,7 @@ class CaseService:
         }
         rt = self.resolve_runtime(rec.runtime)
         try:
-            if rec.runtime == "adk":
-                routing = rt.resume(case_id, decision, recommended_route=rec.recommended_route)
-            else:
-                routing = rt.resume(case_id, decision)
+            routing = rt.resume(case_id, decision)
         except HumanGateError as exc:
             raise Conflict(str(exc)) from exc
         ev1 = self._audit(
