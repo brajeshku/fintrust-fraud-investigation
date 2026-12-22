@@ -1,17 +1,25 @@
-"""JWT authentication and role-based access control.
+"""Identity, JWT authentication and role-based access control.
 
-Demo users are synthetic and exist only for the training environment. Passwords are stored as
-PBKDF2-SHA256 hashes and verified in constant time.
+Two identity providers sit behind one ``decode_token``/``authenticate`` interface:
+
+* ``local`` - synthetic training identities loaded from a user-store file (``data/identity/users.json``)
+  holding only PBKDF2-SHA256 hashes; the API issues short-lived HS256 JWTs.
+* ``oidc``  - production: the bank's IdP (Entra ID / Okta / Keycloak) issues RS256 tokens; the API only
+  verifies them against the IdP's JWKS (issuer, audience, expiry) and maps the role claim. No passwords
+  are handled by the API in this mode.
 """
 
 from __future__ import annotations
 
 import hashlib
 import hmac
+import json
 import os
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from enum import Enum
+from functools import lru_cache
+from pathlib import Path
 
 import jwt
 
@@ -48,29 +56,25 @@ def verify_password(password: str, stored: str) -> bool:
     return hmac.compare_digest(dk.hex(), dk_hex)
 
 
-_DEMO_USERS: dict[str, dict] = {}
+@lru_cache
+def load_user_store(path: Path) -> dict[str, dict]:
+    """Local identity store: {username: {password_hash, role, customer_id}}. Hashes only, never plaintext."""
+    raw = json.loads(Path(path).read_text())
+    return {u["username"]: {"hash": u["password_hash"], "role": Role(u["role"]), "customer_id": u.get("customer_id")} for u in raw["users"]}
 
 
-def _seed_demo_users() -> dict[str, dict]:
-    if not _DEMO_USERS:
-        seed = [
-            ("cust1024", "Customer@1024", Role.CUSTOMER, "CUST-1024"),
-            ("cust2048", "Customer@2048", Role.CUSTOMER, "CUST-2048"),
-            ("cust3072", "Customer@3072", Role.CUSTOMER, "CUST-3072"),
-            ("cust4096", "Customer@4096", Role.CUSTOMER, "CUST-4096"),
-            ("analyst.priya", "Analyst@123", Role.ANALYST, None),
-            ("analyst.arjun", "Analyst@456", Role.ANALYST, None),
-            ("auditor.meera", "Auditor@123", Role.AUDITOR, None),
-            ("admin.ops", "Admin@123", Role.ADMIN, None),
-        ]
-        for uid, pwd, role, cust in seed:
-            _DEMO_USERS[uid] = {"hash": hash_password(pwd), "role": role, "customer_id": cust}
-    return _DEMO_USERS
+_DUMMY_HASH = hash_password("timing-equaliser")
 
 
 def authenticate(username: str, password: str) -> Principal | None:
-    user = _seed_demo_users().get(username)
-    if not user or not verify_password(password, user["hash"]):
+    s = get_settings()
+    if s.auth_provider != "local":
+        return None  # passwords are handled by the IdP in OIDC mode
+    user = load_user_store(s.identity_store_path).get(username)
+    if not user:
+        verify_password(password, _DUMMY_HASH)  # equalise timing for unknown users
+        return None
+    if user["role"] == Role.SYSTEM or not verify_password(password, user["hash"]):
         return None
     return Principal(user_id=username, role=user["role"], customer_id=user["customer_id"])
 
@@ -89,8 +93,35 @@ def issue_token(p: Principal) -> str:
     return jwt.encode(claims, s.jwt_secret, algorithm=s.jwt_algorithm)
 
 
+@lru_cache
+def _jwks_client(url: str) -> jwt.PyJWKClient:
+    return jwt.PyJWKClient(url, cache_keys=True)
+
+
+def _decode_oidc(token: str) -> Principal:
+    s = get_settings()
+    key = _jwks_client(s.oidc_jwks_url).get_signing_key_from_jwt(token).key
+    claims = jwt.decode(
+        token,
+        key,
+        algorithms=["RS256", "ES256"],
+        issuer=s.oidc_issuer,
+        audience=s.oidc_audience,
+        options={"require": ["exp", "sub", "iss", "aud"]},
+    )
+    try:
+        role = Role(claims[s.oidc_role_claim])
+    except (KeyError, ValueError) as exc:
+        raise jwt.InvalidTokenError("Token carries no valid FinTrust role") from exc
+    if role == Role.SYSTEM:
+        raise jwt.InvalidTokenError("Service role cannot be asserted by a user token")
+    return Principal(user_id=claims["sub"], role=role, customer_id=claims.get(s.oidc_customer_claim))
+
+
 def decode_token(token: str) -> Principal:
     s = get_settings()
+    if s.auth_provider == "oidc":
+        return _decode_oidc(token)
     claims = jwt.decode(
         token,
         s.jwt_secret,
@@ -98,4 +129,7 @@ def decode_token(token: str) -> Principal:
         issuer="fintrust-case-api",
         options={"require": ["exp", "sub", "role"]},
     )
-    return Principal(user_id=claims["sub"], role=Role(claims["role"]), customer_id=claims.get("cid"))
+    role = Role(claims["role"])
+    if role == Role.SYSTEM:
+        raise jwt.InvalidTokenError("Service role cannot be asserted by a user token")
+    return Principal(user_id=claims["sub"], role=role, customer_id=claims.get("cid"))

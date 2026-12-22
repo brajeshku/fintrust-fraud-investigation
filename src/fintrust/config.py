@@ -30,6 +30,26 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     jwt_ttl_minutes: int = 30
 
+    # Identity: "local" = hashed user store file (synthetic demo identities);
+    # "oidc" = tokens issued by the bank's IdP (Entra ID/Okta/Keycloak), verified against its JWKS.
+    auth_provider: Literal["local", "oidc"] = "local"
+    identity_store_path: Path = PROJECT_ROOT / "data" / "identity" / "users.json"
+    oidc_issuer: str = ""
+    oidc_audience: str = "fintrust-case-api"
+    oidc_jwks_url: str = ""
+    oidc_role_claim: str = "fintrust_role"
+    oidc_customer_claim: str = "customer_id"
+
+    # External tamper-evidence anchors for the audit chain (WORM/object-lock storage in production).
+    audit_anchor_path: Path = PROJECT_ROOT / "var" / "audit_anchors.jsonl"
+    audit_anchor_key: str = Field(default="dev-only-anchor-key-0123456789abcdef", min_length=32)
+
+    # Business KPIs / SLA (hours from case creation to analyst decision, by AI-assigned priority)
+    sla_hours_high: float = 4.0
+    sla_hours_medium: float = 24.0
+    sla_hours_low: float = 72.0
+    manual_prep_baseline_minutes: float = 45.0  # analyst evidence-gathering time per case before automation
+
     default_runtime: Literal["langgraph", "adk"] = "langgraph"
     llm_provider: Literal["offline", "gemini", "openai"] = "offline"
     llm_model: str = "gemini-2.0-flash"
@@ -52,6 +72,10 @@ class Settings(BaseSettings):
     def _no_default_secret_in_prod(self) -> Settings:
         if self.env == "prod" and self.jwt_secret.startswith("dev-only"):
             raise ValueError("FINTRUST_JWT_SECRET must be set to a strong secret when FINTRUST_ENV=prod")
+        if self.env == "prod" and self.audit_anchor_key.startswith("dev-only"):
+            raise ValueError("FINTRUST_AUDIT_ANCHOR_KEY must be set to a strong secret when FINTRUST_ENV=prod")
+        if self.auth_provider == "oidc" and not (self.oidc_issuer and self.oidc_jwks_url):
+            raise ValueError("FINTRUST_OIDC_ISSUER and FINTRUST_OIDC_JWKS_URL are required when FINTRUST_AUTH_PROVIDER=oidc")
         if self.env == "prod" and self.tool_outages:
             raise ValueError("Simulated tool outages are not permitted in prod")
         return self

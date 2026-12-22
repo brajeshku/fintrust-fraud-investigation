@@ -1,0 +1,53 @@
+{
+  "_notice": "SYNTHETIC training identities. PBKDF2-SHA256 (200k iterations) hashes only; demo passwords are listed in README. Production uses FINTRUST_AUTH_PROVIDER=oidc.",
+  "users": [
+    {
+      "username": "cust1024",
+      "password_hash": "2bd5b4d14a4e76dcdecac0bfaa39c4c1$2cc403abb898c0e64f4af0a4cc1f57783b6ea49d3ccd208ebf7788361c674ba7",
+      "role": "customer",
+      "customer_id": "CUST-1024"
+    },
+    {
+      "username": "cust2048",
+      "password_hash": "339e2b8e6240ee94a27bd03aebc39944$99beeb8d15f52b609cc6e01af99fcd9480fec6f6dbdfca97de1d7db692837ee4",
+      "role": "customer",
+      "customer_id": "CUST-2048"
+    },
+    {
+      "username": "cust3072",
+      "password_hash": "b2c6c621821a0639b8b29fb6f821c8a8$0116a42a81a26bf1507886cf7ad2e931054bf04d9f7b1291c465cba8642c43c0",
+      "role": "customer",
+      "customer_id": "CUST-3072"
+    },
+    {
+      "username": "cust4096",
+      "password_hash": "54c9b5dc4123e75d624c80c09b4c0cb1$e9b76b70a28df805e72bcd0ff3bfcac59cb1428fda18a0f71cd47c17e4fcceca",
+      "role": "customer",
+      "customer_id": "CUST-4096"
+    },
+    {
+      "username": "analyst.priya",
+      "password_hash": "301a4e0459551fade00916b942249ee0$ee169a0154d3c3628b2520138f800cc327f276bef516bccc41fe05d0a2410576",
+      "role": "analyst",
+      "customer_id": null
+    },
+    {
+      "username": "analyst.arjun",
+      "password_hash": "2746ec72608e8c956859fc69d00b7330$4319e5d0a60edeb072386c8d3a95405073bd3579e4b27103d675f156bce90a73",
+      "role": "analyst",
+      "customer_id": null
+    },
+    {
+      "username": "auditor.meera",
+      "password_hash": "4336c8111bdf3d7c51a81d40790e3241$9613fd2e73038682ae7579ad94771185c945f6741420c359ca7bce2c4bafaab7",
+      "role": "auditor",
+      "customer_id": null
+    },
+    {
+      "username": "admin.ops",
+      "password_hash": "146c2a961789f043ba797d3cb38701eb$7829bf0716aa1e9f37b3f37fb96890a0136b96961c9f78471f93b950aafc3a5b",
+      "role": "admin",
+      "customer_id": null
+    }
+  ]
+}

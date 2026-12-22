@@ -26,7 +26,7 @@ def test_openapi_declares_oauth2_password_flow_and_secures_case_routes():
         op = spec["paths"][path][method]
         assert op["security"] == [{"OAuth2PasswordBearer": []}] and op["summary"]
     assert "security" not in spec["paths"]["/health"]["get"]
-    assert {t["name"] for t in spec["tags"]} == {"auth", "cases", "audit", "ops"}
+    assert {t["name"] for t in spec["tags"]} == {"auth", "cases", "audit", "metrics", "ops"}
 
 
 def test_openapi_examples_are_valid_requests():

@@ -12,7 +12,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, RedirectResponse
 
 from fintrust import __version__
-from fintrust.api.routes import audit, auth, cases
+from fintrust.api.routes import audit, auth, cases, metrics
 from fintrust.config import get_settings
 from fintrust.rag.policy_index import get_policy_index
 from fintrust.services.case_service import ServiceError
@@ -42,7 +42,8 @@ AI agents extract complaint facts, gather read-only evidence, retrieve cited pol
 2. `POST /api/v1/cases` with the pre-filled example (reference case: Rs 45,000 card payment, TXN-98765).
 3. `GET /api/v1/cases/{case_id}` to read the report, evidence and policy citations.
 4. As an analyst, `POST /api/v1/cases/{case_id}/review` to approve or reject the recommended route.
-5. As the auditor, `GET /api/v1/audit/verify` to check the tamper-evident audit chain.
+5. As the auditor, `GET /api/v1/audit/verify` to check the tamper-evident audit chain, and `POST /api/v1/audit/anchors` to anchor it.
+6. `GET /api/v1/metrics/kpis` for business KPIs (time saved, queue age, SLA attainment).
 """
 
 OPENAPI_TAGS = [
@@ -51,7 +52,8 @@ OPENAPI_TAGS = [
         "name": "cases",
         "description": "Dispute intake, AI investigation (LangGraph or Google ADK), runtime comparison and the human approval gate.",
     },
-    {"name": "audit", "description": "Append-only, hash-chained audit events and chain verification."},
+    {"name": "audit", "description": "Append-only, hash-chained audit events, chain verification and signed external anchors."},
+    {"name": "metrics", "description": "Business KPIs for fraud operations (analyst, auditor, admin)."},
     {"name": "ops", "description": "Health and operational probes."},
 ]
 
@@ -131,7 +133,7 @@ def create_app() -> FastAPI:
             "policy_retrieval": get_policy_index().method,
         }
 
-    for r in (auth.router, cases.router, audit.router):
+    for r in (auth.router, cases.router, audit.router, metrics.router):
         app.include_router(r, prefix="/api/v1")
     return app
 
