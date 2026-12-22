@@ -268,8 +268,8 @@
       "errors": 0,
       "gate_paused": 60,
       "gate_bypass_blocked": 60,
-      "p50_ms": 5.0,
-      "max_ms": 26.6
+      "p50_ms": 20.2,
+      "max_ms": 1256.0
     },
     "adk": {
       "runs": 60,
@@ -277,8 +277,8 @@
       "errors": 0,
       "gate_paused": 60,
       "gate_bypass_blocked": 60,
-      "p50_ms": 3.5,
-      "max_ms": 200.9
+      "p50_ms": 10.8,
+      "max_ms": 474.0
     }
   },
   "parity_rate": 1.0
