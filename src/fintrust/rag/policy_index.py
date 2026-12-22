@@ -35,8 +35,53 @@ from fintrust.security.guardrails import detect_instruction_override
 log = logging.getLogger(__name__)
 
 _STOP = set(
-    "a an the of to and or for in on at by with from is are was were be been this that these those it its as any must may "
-    "should not no only where which who when than such into under within their there".split()
+    [
+        "a",
+        "an",
+        "the",
+        "of",
+        "to",
+        "and",
+        "or",
+        "for",
+        "in",
+        "on",
+        "at",
+        "by",
+        "with",
+        "from",
+        "is",
+        "are",
+        "was",
+        "were",
+        "be",
+        "been",
+        "this",
+        "that",
+        "these",
+        "those",
+        "it",
+        "its",
+        "as",
+        "any",
+        "must",
+        "may",
+        "should",
+        "not",
+        "no",
+        "only",
+        "where",
+        "which",
+        "who",
+        "when",
+        "than",
+        "such",
+        "into",
+        "under",
+        "within",
+        "their",
+        "there",
+    ]
 )
 _TOKEN = re.compile(r"[a-z0-9][a-z0-9\-]+")
 BGE_QUERY_PREFIX = "Represent this sentence for searching relevant passages: "

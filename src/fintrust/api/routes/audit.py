@@ -14,7 +14,7 @@ from fintrust.security.auth import Principal, Role
 router = APIRouter(prefix="/audit", tags=["audit"])
 
 
-@router.get("/events", response_model=list[AuditEventOut])
+@router.get("/events", response_model=list[AuditEventOut], summary="Global append-only audit log (auditor/admin)")
 def list_events(
     limit: int = Query(100, ge=1, le=1000), _: Principal = Depends(require_roles(Role.AUDITOR, Role.ADMIN)), db: Session = Depends(get_db)
 ) -> list[AuditEventOut]:
@@ -22,6 +22,6 @@ def list_events(
     return [AuditEventOut.model_validate(e, from_attributes=True) for e in rows]
 
 
-@router.get("/verify")
+@router.get("/verify", summary="Verify the tamper-evident SHA-256 hash chain")
 def verify(_: Principal = Depends(require_roles(Role.AUDITOR, Role.ADMIN)), db: Session = Depends(get_db)) -> dict[str, Any]:
     return verify_audit_chain(db)
