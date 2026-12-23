@@ -7,7 +7,7 @@ name = "fintrust-fraud-investigation"
 version = "1.0.0"
 description = "FinTrust Bank capstone: explainable, human-governed AI fraud investigation with LangGraph and Google ADK"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = { text = "Proprietary - training use only" }
 authors = [{ name = "Brajesh Kumar" }]
 dependencies = [
@@ -21,7 +21,7 @@ dependencies = [
   "httpx>=0.27",
   "langgraph>=0.4",
   "langgraph-checkpoint-sqlite>=2.0",
-  "google-adk>=1.0",
+  "google-adk>=2.17,<3",
   "fastembed>=0.4",
   "fastmcp>=2.0",
   "streamlit>=1.35",
@@ -43,13 +43,13 @@ filterwarnings = ["ignore::DeprecationWarning", "ignore::UserWarning"]
 
 [tool.ruff]
 line-length = 140
-target-version = "py310"
+target-version = "py311"
 src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "S", "SIM"]
 # E501: line length is enforced by `ruff format`; long literal strings are allowed.
-ignore = ["E501", "S101", "S105", "S106", "B008", "UP017"]
+ignore = ["E501", "S101", "S105", "S106", "B008", "UP017", "UP042"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S"]
