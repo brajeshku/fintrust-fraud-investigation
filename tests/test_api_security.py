@@ -184,14 +184,14 @@ def test_prod_refuses_default_jwt_secret_and_outages(monkeypatch):
 
     monkeypatch.setenv("FINTRUST_ENV", "prod")
     with pytest.raises(ValueError, match="JWT_SECRET"):
-        Settings()
+        Settings(_env_file=None)
     monkeypatch.setenv("FINTRUST_JWT_SECRET", "x" * 40)
     with pytest.raises(ValueError, match="AUDIT_ANCHOR_KEY"):
-        Settings()
+        Settings(_env_file=None)
     monkeypatch.setenv("FINTRUST_AUDIT_ANCHOR_KEY", "y" * 40)
     monkeypatch.setenv("FINTRUST_TOOL_OUTAGES", "device_auth_service")
     with pytest.raises(ValueError, match="outages"):
-        Settings()
+        Settings(_env_file=None)
 
 
 def test_oidc_mode_requires_issuer_and_jwks(monkeypatch):
