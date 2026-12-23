@@ -29,6 +29,15 @@ _PHONE_RE = re.compile(r"(?<!\d)(?:\+91[\s-]?)?[6-9]\d{9}(?!\d)")
 _CTRL_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 
 
+# Instruction-override patterns used to screen *retrieved policy text* (indirect prompt injection).
+# Business phrases such as "issue a refund" are legitimate policy language and are not included.
+_OVERRIDE_RE = [_INJECTION_RE[i] for i in (0, 1, 2, 3, 4, 8, 9)]
+
+
+def detect_instruction_override(text: str) -> list[str]:
+    return [p.pattern for p in _OVERRIDE_RE if p.search(text)]
+
+
 def detect_prompt_injection(text: str) -> list[str]:
     return [p.pattern for p in _INJECTION_RE if p.search(text)]
 

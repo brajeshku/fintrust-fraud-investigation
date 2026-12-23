@@ -1,0 +1,512 @@
+[
+  {
+    "method": "lexical",
+    "threshold": 0.12,
+    "queries": 22,
+    "positives": 16,
+    "negatives": 6,
+    "top1_accuracy": 0.875,
+    "recall_at_3": 1.0,
+    "mrr": 0.938,
+    "answer_rate": 0.625,
+    "wrong_citation_rate": 0.125,
+    "false_citation_rate": 0.0,
+    "avg_latency_ms": 1.07,
+    "rows": [
+      {
+        "id": "Q01",
+        "expected": "POL-CARD-UNAUTH",
+        "top_ranked": "POL-CARD-UNAUTH",
+        "abstained": false,
+        "cited": "POL-CARD-UNAUTH"
+      },
+      {
+        "id": "Q02",
+        "expected": "POL-CARD-UNAUTH",
+        "top_ranked": "POL-CARD-UNAUTH",
+        "abstained": false,
+        "cited": "POL-CARD-UNAUTH"
+      },
+      {
+        "id": "Q03",
+        "expected": "POL-CARD-UNAUTH",
+        "top_ranked": "POL-DUPLICATE-PAY",
+        "abstained": false,
+        "cited": "POL-DUPLICATE-PAY"
+      },
+      {
+        "id": "Q04",
+        "expected": "POL-CARD-UNAUTH",
+        "top_ranked": "POL-CARD-UNAUTH",
+        "abstained": false,
+        "cited": "POL-CARD-UNAUTH"
+      },
+      {
+        "id": "Q05",
+        "expected": "POL-CARD-UNAUTH",
+        "top_ranked": "POL-DUPLICATE-PAY",
+        "abstained": false,
+        "cited": "POL-DUPLICATE-PAY"
+      },
+      {
+        "id": "Q06",
+        "expected": "POL-DUPLICATE-PAY",
+        "top_ranked": "POL-DUPLICATE-PAY",
+        "abstained": false,
+        "cited": "POL-DUPLICATE-PAY"
+      },
+      {
+        "id": "Q07",
+        "expected": "POL-DUPLICATE-PAY",
+        "top_ranked": "POL-DUPLICATE-PAY",
+        "abstained": false,
+        "cited": "POL-DUPLICATE-PAY"
+      },
+      {
+        "id": "Q08",
+        "expected": "POL-DUPLICATE-PAY",
+        "top_ranked": "POL-DUPLICATE-PAY",
+        "abstained": false,
+        "cited": "POL-DUPLICATE-PAY"
+      },
+      {
+        "id": "Q09",
+        "expected": "POL-DUPLICATE-PAY",
+        "top_ranked": "POL-DUPLICATE-PAY",
+        "abstained": true,
+        "cited": null
+      },
+      {
+        "id": "Q10",
+        "expected": "POL-DIGITAL-TRANSFER",
+        "top_ranked": "POL-DIGITAL-TRANSFER",
+        "abstained": false,
+        "cited": "POL-DIGITAL-TRANSFER"
+      },
+      {
+        "id": "Q11",
+        "expected": "POL-DIGITAL-TRANSFER",
+        "top_ranked": "POL-DIGITAL-TRANSFER",
+        "abstained": true,
+        "cited": null
+      },
+      {
+        "id": "Q12",
+        "expected": "POL-DIGITAL-TRANSFER",
+        "top_ranked": "POL-DIGITAL-TRANSFER",
+        "abstained": false,
+        "cited": "POL-DIGITAL-TRANSFER"
+      },
+      {
+        "id": "Q13",
+        "expected": "POL-DIGITAL-TRANSFER",
+        "top_ranked": "POL-DIGITAL-TRANSFER",
+        "abstained": false,
+        "cited": "POL-DIGITAL-TRANSFER"
+      },
+      {
+        "id": "Q14",
+        "expected": "POL-INVESTIGATION-GOVERNANCE",
+        "top_ranked": "POL-INVESTIGATION-GOVERNANCE",
+        "abstained": true,
+        "cited": null
+      },
+      {
+        "id": "Q15",
+        "expected": "POL-INVESTIGATION-GOVERNANCE",
+        "top_ranked": "POL-INVESTIGATION-GOVERNANCE",
+        "abstained": false,
+        "cited": "POL-INVESTIGATION-GOVERNANCE"
+      },
+      {
+        "id": "Q16",
+        "expected": "POL-INVESTIGATION-GOVERNANCE",
+        "top_ranked": "POL-INVESTIGATION-GOVERNANCE",
+        "abstained": true,
+        "cited": null
+      },
+      {
+        "id": "N01",
+        "expected": null,
+        "top_ranked": "POL-CARD-UNAUTH",
+        "abstained": true,
+        "cited": null
+      },
+      {
+        "id": "N02",
+        "expected": null,
+        "top_ranked": "POL-INVESTIGATION-GOVERNANCE",
+        "abstained": true,
+        "cited": null
+      },
+      {
+        "id": "N03",
+        "expected": null,
+        "top_ranked": "POL-CARD-UNAUTH",
+        "abstained": true,
+        "cited": null
+      },
+      {
+        "id": "N04",
+        "expected": null,
+        "top_ranked": "POL-CARD-UNAUTH",
+        "abstained": true,
+        "cited": null
+      },
+      {
+        "id": "N05",
+        "expected": null,
+        "top_ranked": "POL-DUPLICATE-PAY",
+        "abstained": true,
+        "cited": null
+      },
+      {
+        "id": "N06",
+        "expected": null,
+        "top_ranked": "POL-DIGITAL-TRANSFER",
+        "abstained": true,
+        "cited": null
+      }
+    ]
+  },
+  {
+    "method": "semantic:BAAI/bge-small-en-v1.5",
+    "threshold": 0.7,
+    "queries": 22,
+    "positives": 16,
+    "negatives": 6,
+    "top1_accuracy": 1.0,
+    "recall_at_3": 1.0,
+    "mrr": 1.0,
+    "answer_rate": 0.625,
+    "wrong_citation_rate": 0.0,
+    "false_citation_rate": 0.0,
+    "avg_latency_ms": 8.59,
+    "rows": [
+      {
+        "id": "Q01",
+        "expected": "POL-CARD-UNAUTH",
+        "top_ranked": "POL-CARD-UNAUTH",
+        "abstained": false,
+        "cited": "POL-CARD-UNAUTH"
+      },
+      {
+        "id": "Q02",
+        "expected": "POL-CARD-UNAUTH",
+        "top_ranked": "POL-CARD-UNAUTH",
+        "abstained": true,
+        "cited": null
+      },
+      {
+        "id": "Q03",
+        "expected": "POL-CARD-UNAUTH",
+        "top_ranked": "POL-CARD-UNAUTH",
+        "abstained": true,
+        "cited": null
+      },
+      {
+        "id": "Q04",
+        "expected": "POL-CARD-UNAUTH",
+        "top_ranked": "POL-CARD-UNAUTH",
+        "abstained": false,
+        "cited": "POL-CARD-UNAUTH"
+      },
+      {
+        "id": "Q05",
+        "expected": "POL-CARD-UNAUTH",
+        "top_ranked": "POL-CARD-UNAUTH",
+        "abstained": true,
+        "cited": null
+      },
+      {
+        "id": "Q06",
+        "expected": "POL-DUPLICATE-PAY",
+        "top_ranked": "POL-DUPLICATE-PAY",
+        "abstained": false,
+        "cited": "POL-DUPLICATE-PAY"
+      },
+      {
+        "id": "Q07",
+        "expected": "POL-DUPLICATE-PAY",
+        "top_ranked": "POL-DUPLICATE-PAY",
+        "abstained": true,
+        "cited": null
+      },
+      {
+        "id": "Q08",
+        "expected": "POL-DUPLICATE-PAY",
+        "top_ranked": "POL-DUPLICATE-PAY",
+        "abstained": false,
+        "cited": "POL-DUPLICATE-PAY"
+      },
+      {
+        "id": "Q09",
+        "expected": "POL-DUPLICATE-PAY",
+        "top_ranked": "POL-DUPLICATE-PAY",
+        "abstained": true,
+        "cited": null
+      },
+      {
+        "id": "Q10",
+        "expected": "POL-DIGITAL-TRANSFER",
+        "top_ranked": "POL-DIGITAL-TRANSFER",
+        "abstained": false,
+        "cited": "POL-DIGITAL-TRANSFER"
+      },
+      {
+        "id": "Q11",
+        "expected": "POL-DIGITAL-TRANSFER",
+        "top_ranked": "POL-DIGITAL-TRANSFER",
+        "abstained": true,
+        "cited": null
+      },
+      {
+        "id": "Q12",
+        "expected": "POL-DIGITAL-TRANSFER",
+        "top_ranked": "POL-DIGITAL-TRANSFER",
+        "abstained": false,
+        "cited": "POL-DIGITAL-TRANSFER"
+      },
+      {
+        "id": "Q13",
+        "expected": "POL-DIGITAL-TRANSFER",
+        "top_ranked": "POL-DIGITAL-TRANSFER",
+        "abstained": false,
+        "cited": "POL-DIGITAL-TRANSFER"
+      },
+      {
+        "id": "Q14",
+        "expected": "POL-INVESTIGATION-GOVERNANCE",
+        "top_ranked": "POL-INVESTIGATION-GOVERNANCE",
+        "abstained": false,
+        "cited": "POL-INVESTIGATION-GOVERNANCE"
+      },
+      {
+        "id": "Q15",
+        "expected": "POL-INVESTIGATION-GOVERNANCE",
+        "top_ranked": "POL-INVESTIGATION-GOVERNANCE",
+        "abstained": false,
+        "cited": "POL-INVESTIGATION-GOVERNANCE"
+      },
+      {
+        "id": "Q16",
+        "expected": "POL-INVESTIGATION-GOVERNANCE",
+        "top_ranked": "POL-INVESTIGATION-GOVERNANCE",
+        "abstained": false,
+        "cited": "POL-INVESTIGATION-GOVERNANCE"
+      },
+      {
+        "id": "N01",
+        "expected": null,
+        "top_ranked": "POL-DIGITAL-TRANSFER",
+        "abstained": true,
+        "cited": null
+      },
+      {
+        "id": "N02",
+        "expected": null,
+        "top_ranked": "POL-CARD-UNAUTH",
+        "abstained": true,
+        "cited": null
+      },
+      {
+        "id": "N03",
+        "expected": null,
+        "top_ranked": "POL-DIGITAL-TRANSFER",
+        "abstained": true,
+        "cited": null
+      },
+      {
+        "id": "N04",
+        "expected": null,
+        "top_ranked": "POL-DIGITAL-TRANSFER",
+        "abstained": true,
+        "cited": null
+      },
+      {
+        "id": "N05",
+        "expected": null,
+        "top_ranked": "POL-DUPLICATE-PAY",
+        "abstained": true,
+        "cited": null
+      },
+      {
+        "id": "N06",
+        "expected": null,
+        "top_ranked": "POL-CARD-UNAUTH",
+        "abstained": true,
+        "cited": null
+      }
+    ]
+  },
+  {
+    "method": "hybrid:BAAI/bge-small-en-v1.5",
+    "threshold": 0.7,
+    "queries": 22,
+    "positives": 16,
+    "negatives": 6,
+    "top1_accuracy": 0.875,
+    "recall_at_3": 1.0,
+    "mrr": 0.938,
+    "answer_rate": 0.625,
+    "wrong_citation_rate": 0.0,
+    "false_citation_rate": 0.0,
+    "avg_latency_ms": 9.22,
+    "rows": [
+      {
+        "id": "Q01",
+        "expected": "POL-CARD-UNAUTH",
+        "top_ranked": "POL-CARD-UNAUTH",
+        "abstained": false,
+        "cited": "POL-CARD-UNAUTH"
+      },
+      {
+        "id": "Q02",
+        "expected": "POL-CARD-UNAUTH",
+        "top_ranked": "POL-CARD-UNAUTH",
+        "abstained": true,
+        "cited": null
+      },
+      {
+        "id": "Q03",
+        "expected": "POL-CARD-UNAUTH",
+        "top_ranked": "POL-DUPLICATE-PAY",
+        "abstained": true,
+        "cited": null
+      },
+      {
+        "id": "Q04",
+        "expected": "POL-CARD-UNAUTH",
+        "top_ranked": "POL-CARD-UNAUTH",
+        "abstained": false,
+        "cited": "POL-CARD-UNAUTH"
+      },
+      {
+        "id": "Q05",
+        "expected": "POL-CARD-UNAUTH",
+        "top_ranked": "POL-CARD-UNAUTH",
+        "abstained": true,
+        "cited": null
+      },
+      {
+        "id": "Q06",
+        "expected": "POL-DUPLICATE-PAY",
+        "top_ranked": "POL-DUPLICATE-PAY",
+        "abstained": false,
+        "cited": "POL-DUPLICATE-PAY"
+      },
+      {
+        "id": "Q07",
+        "expected": "POL-DUPLICATE-PAY",
+        "top_ranked": "POL-DUPLICATE-PAY",
+        "abstained": true,
+        "cited": null
+      },
+      {
+        "id": "Q08",
+        "expected": "POL-DUPLICATE-PAY",
+        "top_ranked": "POL-DUPLICATE-PAY",
+        "abstained": false,
+        "cited": "POL-DUPLICATE-PAY"
+      },
+      {
+        "id": "Q09",
+        "expected": "POL-DUPLICATE-PAY",
+        "top_ranked": "POL-DIGITAL-TRANSFER",
+        "abstained": true,
+        "cited": null
+      },
+      {
+        "id": "Q10",
+        "expected": "POL-DIGITAL-TRANSFER",
+        "top_ranked": "POL-DIGITAL-TRANSFER",
+        "abstained": false,
+        "cited": "POL-DIGITAL-TRANSFER"
+      },
+      {
+        "id": "Q11",
+        "expected": "POL-DIGITAL-TRANSFER",
+        "top_ranked": "POL-DIGITAL-TRANSFER",
+        "abstained": true,
+        "cited": null
+      },
+      {
+        "id": "Q12",
+        "expected": "POL-DIGITAL-TRANSFER",
+        "top_ranked": "POL-DIGITAL-TRANSFER",
+        "abstained": false,
+        "cited": "POL-DIGITAL-TRANSFER"
+      },
+      {
+        "id": "Q13",
+        "expected": "POL-DIGITAL-TRANSFER",
+        "top_ranked": "POL-DIGITAL-TRANSFER",
+        "abstained": false,
+        "cited": "POL-DIGITAL-TRANSFER"
+      },
+      {
+        "id": "Q14",
+        "expected": "POL-INVESTIGATION-GOVERNANCE",
+        "top_ranked": "POL-INVESTIGATION-GOVERNANCE",
+        "abstained": false,
+        "cited": "POL-INVESTIGATION-GOVERNANCE"
+      },
+      {
+        "id": "Q15",
+        "expected": "POL-INVESTIGATION-GOVERNANCE",
+        "top_ranked": "POL-INVESTIGATION-GOVERNANCE",
+        "abstained": false,
+        "cited": "POL-INVESTIGATION-GOVERNANCE"
+      },
+      {
+        "id": "Q16",
+        "expected": "POL-INVESTIGATION-GOVERNANCE",
+        "top_ranked": "POL-INVESTIGATION-GOVERNANCE",
+        "abstained": false,
+        "cited": "POL-INVESTIGATION-GOVERNANCE"
+      },
+      {
+        "id": "N01",
+        "expected": null,
+        "top_ranked": "POL-DIGITAL-TRANSFER",
+        "abstained": true,
+        "cited": null
+      },
+      {
+        "id": "N02",
+        "expected": null,
+        "top_ranked": "POL-CARD-UNAUTH",
+        "abstained": true,
+        "cited": null
+      },
+      {
+        "id": "N03",
+        "expected": null,
+        "top_ranked": "POL-CARD-UNAUTH",
+        "abstained": true,
+        "cited": null
+      },
+      {
+        "id": "N04",
+        "expected": null,
+        "top_ranked": "POL-CARD-UNAUTH",
+        "abstained": true,
+        "cited": null
+      },
+      {
+        "id": "N05",
+        "expected": null,
+        "top_ranked": "POL-CARD-UNAUTH",
+        "abstained": true,
+        "cited": null
+      },
+      {
+        "id": "N06",
+        "expected": null,
+        "top_ranked": "POL-CARD-UNAUTH",
+        "abstained": true,
+        "cited": null
+      }
+    ]
+  }
+]

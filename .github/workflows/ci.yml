@@ -14,10 +14,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+      - uses: actions/cache@v4
+        with:
+          path: var/models
+          key: embeddings-bge-small-en-v1.5
       - run: pip install -e ".[dev]"
       - run: ruff check src tests scripts ui
       - run: pytest --cov --cov-report=term-missing --junitxml=reports/junit.xml
       - run: python scripts/compare_frameworks.py
+      - run: python scripts/evaluate_rag.py
       - uses: actions/upload-artifact@v4
         with:
           name: test-evidence-${{ matrix.python-version }}

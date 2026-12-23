@@ -13,5 +13,5 @@ def get_runtime(name: str) -> InvestigationRuntime:
     if name == "langgraph":
         return LangGraphRuntime(get_settings().checkpoint_db_path)
     if name == "adk":
-        return AdkRuntime()
+        return AdkRuntime(get_settings().adk_session_db_path)
     raise ValueError(f"Unknown runtime: {name}")

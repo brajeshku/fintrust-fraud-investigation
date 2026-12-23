@@ -83,6 +83,8 @@ if role in {"customer", "analyst", "admin"}:
 tabs.append("Cases")
 if role == "analyst":
     tabs.append("Review queue")
+if role in {"analyst", "auditor", "admin"}:
+    tabs.append("KPIs")
 if role in {"auditor", "admin"}:
     tabs.append("Audit")
 tab_objs = dict(zip(tabs, st.tabs(tabs), strict=True))
@@ -129,7 +131,7 @@ if "Submit complaint" in tab_objs:
                 if case_id:
                     payload["case_id"] = case_id
                 code, body = api("POST", "/api/v1/cases", json=payload)
-                (st.success if code == 201 else st.error)(f"HTTP {code}")
+                (st.success if code in (201, 202) else st.error)(f"HTTP {code}")
                 st.json(body)
 
 
@@ -244,7 +246,34 @@ if "Audit" in tab_objs:
         c, v = api("GET", "/api/v1/audit/verify")
         if c == 200:
             (st.success if v["valid"] else st.error)(f"Hash chain valid: {v['valid']} · events checked: {v['events_checked']}")
+        if st.button("Anchor audit head (signed, external log)"):
+            c, a = api("POST", "/api/v1/audit/anchors")
+            (st.success if c == 201 else st.error)(f"Anchor #{a.get('anchor_no')} at seq {a.get('seq')}" if c == 201 else f"HTTP {c}")
+        c, av = api("GET", "/api/v1/audit/anchors/verify")
+        if c == 200:
+            (st.success if av["valid"] else st.error)(f"External anchors valid: {av['valid']} · anchors checked: {av['anchors_checked']}")
         c, events = api("GET", "/api/v1/audit/events", params={"limit": 200})
         if c == 200:
             st.dataframe([{**e, "details": json.dumps(e["details"])[:160]} for e in events], use_container_width=True)
         st.caption(f"Rendered {datetime.now():%Y-%m-%d %H:%M:%S}")
+
+
+# ------------------------------------------------------------------ KPIs
+if "KPIs" in tab_objs:
+    with tab_objs["KPIs"]:
+        c, k = api("GET", "/api/v1/metrics/kpis")
+        if c == 200:
+            eff, q, d, qs = k["efficiency"], k["queue"], k["decisions"], k["quality_and_safety"]
+            cols = st.columns(4)
+            cols[0].metric("Cases", k["volume"]["cases_total"])
+            cols[1].metric("Pending human review", q["pending_human_review"])
+            cols[2].metric("Open SLA breaches", q["open_sla_breaches"])
+            cols[3].metric("Analyst minutes saved / case", eff["analyst_minutes_saved_per_case"])
+            cols = st.columns(4)
+            cols[0].metric("AI preparation (s, avg)", eff["ai_preparation_seconds_avg"])
+            cols[1].metric("SLA attainment", d["sla_attainment_rate"])
+            cols[2].metric("Recommendation acceptance", d["recommendation_acceptance_rate"])
+            cols[3].metric("Automated actions taken", qs["automated_actions_taken"])
+            st.json(k)
+        else:
+            st.error(f"HTTP {c}")

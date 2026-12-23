@@ -30,6 +30,7 @@ class Channel(str, Enum):
 
 class CaseStatus(str, Enum):
     SUBMITTED = "SUBMITTED"
+    QUEUED = "QUEUED"
     INVESTIGATING = "INVESTIGATING"
     PENDING_HUMAN_REVIEW = "PENDING_HUMAN_REVIEW"
     CLOSED_APPROVED = "CLOSED_APPROVED"
@@ -62,7 +63,28 @@ class ToolStatus(str, Enum):
 class ComplaintIn(BaseModel):
     """Customer/analyst complaint submission (strictly validated)."""
 
-    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    model_config = ConfigDict(
+        extra="forbid",
+        str_strip_whitespace=True,
+        json_schema_extra={
+            "examples": [
+                {
+                    "customer_id": "CUST-1024",
+                    "transaction_id": "TXN-98765",
+                    "allegation_type": "unauthorized",
+                    "complaint_text": "I did not make this online payment of Rs 45,000 to QuickBuy Electronics. I was in "
+                    "Bengaluru the whole evening and my card is with me. I never shared any OTP and do not recognise the device.",
+                    "amount": 45000,
+                    "currency": "INR",
+                    "channel": "CARD_ONLINE",
+                    "merchant_or_beneficiary": "QuickBuy Electronics Online",
+                    "transaction_timestamp": "2026-11-28T22:41:07+05:30",
+                    "customer_reported_location": "Bengaluru",
+                    "runtime": "langgraph",
+                }
+            ]
+        },
+    )
 
     case_id: str | None = Field(default=None, pattern=ID_CASE)
     customer_id: str = Field(pattern=ID_CUSTOMER)
@@ -79,7 +101,18 @@ class ComplaintIn(BaseModel):
 
 
 class ReviewDecisionIn(BaseModel):
-    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    model_config = ConfigDict(
+        extra="forbid",
+        str_strip_whitespace=True,
+        json_schema_extra={
+            "examples": [
+                {
+                    "decision": "APPROVE",
+                    "rationale": "Location mismatch, unrecognised device and missing OTP evidence justify priority fraud review.",
+                }
+            ]
+        },
+    )
 
     decision: Literal["APPROVE", "REJECT"]
     rationale: str = Field(min_length=20, max_length=2000)
@@ -129,6 +162,7 @@ class PolicyRetrieval(BaseModel):
     abstained: bool
     abstention_reason: str | None = None
     citations: list[PolicyCitation] = Field(default_factory=list)
+    retrieval_method: str = "lexical"
 
 
 class TransactionDeviceEvidence(BaseModel):

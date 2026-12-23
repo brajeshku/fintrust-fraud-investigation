@@ -32,9 +32,17 @@ investigation runtime: no agent, tool or API in `src/` calls Devin.
 | Duplicate claim with customer-history outage silently routed to standard review | History is critical evidence for duplicates → `EVIDENCE_PENDING_MANUAL_REVIEW` |
 | Comparison script used different case IDs per runtime, reporting false 0% parity | Same case ID per scenario/outage for both runtimes → 100% parity |
 | Default dev JWT secret could reach prod | `FINTRUST_ENV=prod` refuses the default secret and simulated outages |
+| Hashed bag-of-words RAG missed paraphrases ("charged while I was in another city") | Local bge-small semantic index; lexical kept as offline fallback; measured on labelled queries |
+| Raw dense similarity scored unrelated banking topics at 0.54-0.58; hybrid RRF mis-ranked 2/16 positives | Threshold calibrated at 0.70 between negatives and pipeline queries; semantic (not hybrid) made the default |
+| Policy documents could carry indirect prompt injection | Instruction-override chunks quarantined at index time |
+| ADK pending approvals lived in process memory | ADK `DatabaseSessionService` keyed by case id; restart test |
+| Investigation blocked the HTTP request | Async mode: 202 + durable DB queue with atomic claim; worker process |
+| A DB admin could rebuild the whole hash chain | HMAC-signed external anchors; rewrite-detection test |
+| Plaintext demo passwords in source | Hashed identity store file + OIDC/JWKS provider for production |
 
 ## Evidence
 
 - Tests / coverage: `pytest --cov` (see `docs/TESTING.md`), CI workflow `.github/workflows/ci.yml`.
 - `reports/demo_trace_BFS-FRD-1001.json`, `reports/framework_comparison.json`, `docs/FRAMEWORK_COMPARISON_RESULTS.md`.
-- Git history of this repository records each reviewed change.
+- Git history and pull requests on GitHub record each reviewed change (improvement work landed via PR with CI).
+- `reports/rag_evaluation.json`, `docs/RAG_EVALUATION.md` (retrieval quality per method).

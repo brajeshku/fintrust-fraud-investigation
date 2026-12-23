@@ -123,7 +123,7 @@ def get_customer_history(customer_id: str, outages: set[str] | None = None) -> T
 def search_policy(query: str, outages: set[str] | None = None) -> ToolResult:
     def _run() -> ToolResult:
         s = get_settings()
-        r = get_policy_index().search(query, s.rag_top_k, s.rag_min_score)
+        r = get_policy_index().search(query, s.rag_top_k)
         return ToolResult(
             tool=POLICY_TOOL,
             status=ToolStatus.OK,

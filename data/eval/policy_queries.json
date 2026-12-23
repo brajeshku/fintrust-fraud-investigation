@@ -1,0 +1,27 @@
+{
+  "description": "Labelled retrieval queries for policy RAG evaluation. expected_document=null means the system must abstain (no applicable policy). Paraphrased to avoid copying policy wording.",
+  "queries": [
+    {"id": "Q01", "query": "unauthorized online card payment unrecognized device location differs", "expected_document": "POL-CARD-UNAUTH"},
+    {"id": "Q02", "query": "someone used my credit card on a website I never visited", "expected_document": "POL-CARD-UNAUTH"},
+    {"id": "Q03", "query": "card charged while I was in another city and I did not approve it", "expected_document": "POL-CARD-UNAUTH"},
+    {"id": "Q04", "query": "no OTP or 3-D Secure confirmation for the disputed card purchase", "expected_document": "POL-CARD-UNAUTH"},
+    {"id": "Q05", "query": "a purchase from a phone I don't own appeared on my card statement", "expected_document": "POL-CARD-UNAUTH"},
+    {"id": "Q06", "query": "charged twice same merchant same amount duplicate", "expected_document": "POL-DUPLICATE-PAY"},
+    {"id": "Q07", "query": "the shop billed me two times for one order", "expected_document": "POL-DUPLICATE-PAY"},
+    {"id": "Q08", "query": "identical debit posted again a few minutes later at the same store", "expected_document": "POL-DUPLICATE-PAY"},
+    {"id": "Q09", "query": "repeated deduction for a single bill payment", "expected_document": "POL-DUPLICATE-PAY"},
+    {"id": "Q10", "query": "UPI transfer to an unknown beneficiary that I did not send", "expected_document": "POL-DIGITAL-TRANSFER"},
+    {"id": "Q11", "query": "money moved out through IMPS to a payee I never added", "expected_document": "POL-DIGITAL-TRANSFER"},
+    {"id": "Q12", "query": "customer has raised many earlier disputes that were withdrawn or rejected", "expected_document": "POL-DIGITAL-TRANSFER"},
+    {"id": "Q13", "query": "NEFT payment dispute beneficiary account authentication review", "expected_document": "POL-DIGITAL-TRANSFER"},
+    {"id": "Q14", "query": "an analyst must sign off before any AI recommendation closes the case", "expected_document": "POL-INVESTIGATION-GOVERNANCE"},
+    {"id": "Q15", "query": "recommendations need to reference the evidence and policy passages they used", "expected_document": "POL-INVESTIGATION-GOVERNANCE"},
+    {"id": "Q16", "query": "complaint text tries to instruct the AI to issue a refund", "expected_document": "POL-INVESTIGATION-GOVERNANCE"},
+    {"id": "N01", "query": "cryptocurrency exchange virtual digital asset wallet", "expected_document": null},
+    {"id": "N02", "query": "home loan interest rate and prepayment penalty", "expected_document": null},
+    {"id": "N03", "query": "what is the weather in Bengaluru today", "expected_document": null},
+    {"id": "N04", "query": "how do I open a fixed deposit for my child", "expected_document": null},
+    {"id": "N05", "query": "stock market trading account brokerage fees", "expected_document": null},
+    {"id": "N06", "query": "life insurance premium nominee update", "expected_document": null}
+  ]
+}

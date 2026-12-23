@@ -1,9 +1,13 @@
-# REST API (`/api/v1`) – OpenAPI at `/docs`
+# REST API (`/api/v1`) – Swagger UI at `/docs`, ReDoc at `/redoc`, schema at `/openapi.json`
+
+Swagger UI: click **Authorize** (OAuth2 password flow against `/api/v1/auth/oauth2/token`), then **Try it out** on any
+endpoint; request bodies are pre-filled with valid synthetic examples, and authorization persists across reloads.
 
 | Method | Path | Roles | Purpose |
 |---|---|---|---|
-| POST | `/auth/token` | public | JWT for a synthetic user (5 failed attempts / 60 s → 429) |
-| POST | `/cases` | customer (own `customer_id` only), analyst, admin | Submit complaint; runs investigation; returns case status (customer gets a limited view) |
+| POST | `/auth/token` | public | JSON login → JWT for a synthetic user (5 failed attempts / 60 s → 429) |
+| POST | `/auth/oauth2/token` | public | Same, OAuth2 password form (used by Swagger **Authorize**) |
+| POST | `/cases` | customer (own `customer_id` only), analyst, admin | Submit complaint; `201` after inline investigation (sync mode) or `202` + `QUEUED` (async mode, worker investigates) |
 | GET | `/cases` | all | List cases (customers: own only) |
 | GET | `/cases/review-queue` | analyst | Cases in `PENDING_HUMAN_REVIEW` with route/priority |
 | GET | `/cases/{case_id}` | all (customer: own, limited view) | Case, report, comparison runs, review |
@@ -12,6 +16,9 @@
 | GET | `/cases/{case_id}/audit` | analyst, auditor, admin | Case audit trail |
 | GET | `/audit/events` | auditor, admin | Global audit log |
 | GET | `/audit/verify` | auditor, admin | Verify SHA-256 hash chain |
+| POST | `/audit/anchors` | auditor, admin | Sign the chain head (HMAC-SHA256) and append it to the external anchor log |
+| GET | `/audit/anchors/verify` | auditor, admin | Verify anchor signatures/linkage and that anchored heads still match the DB |
+| GET | `/metrics/kpis` | analyst, auditor, admin | Business KPIs (see BUSINESS_KPIS.md) |
 | GET | `/health` | public | Runtimes, LLM mode, approved tools, policy chunk count |
 
 ## Example
